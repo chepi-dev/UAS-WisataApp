@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_primary">#006948</color>
+    <color name="emerald_accent">#00855D</color>
+    <color name="emerald_container">#C0EDD3</color>
+    <color name="bg_surface">#F5FBF5</color>
+    <color name="surface_low">#EFF5EF</color>
+    <color name="outline_variant">#BCCAC0</color>
+    <color name="text_primary">#171D19</color>
+    <color name="text_secondary">#3D4A42</color>
+    <color name="warning_star">#D97706</color>
+    <color name="white">#FFFFFF</color>
+</resources>
