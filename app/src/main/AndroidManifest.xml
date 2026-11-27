@@ -21,6 +21,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".UI.DetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.FavoriteActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

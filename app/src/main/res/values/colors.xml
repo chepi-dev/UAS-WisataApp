@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="emerald_primary">#006948</color>
-    <color name="emerald_accent">#00855D</color>
-    <color name="emerald_container">#C0EDD3</color>
-    <color name="bg_surface">#F5FBF5</color>
-    <color name="surface_low">#EFF5EF</color>
-    <color name="outline_variant">#BCCAC0</color>
-    <color name="text_primary">#171D19</color>
-    <color name="text_secondary">#3D4A42</color>
-    <color name="warning_star">#D97706</color>
+
+    <!-- Warna utama -->
+    <color name="emerald_primary">#14532D</color>
+    <color name="emerald_accent">#E07A3F</color>
+    <color name="emerald_container">#E8F3E8</color>
+
+    <!-- Warna background -->
+    <color name="bg_surface">#FFF8EE</color>
+    <color name="surface_low">#F2EBDD</color>
+
+    <!-- Warna garis -->
+    <color name="outline_variant">#D8D0C3</color>
+
+    <!-- Warna teks -->
+    <color name="text_primary">#1F2A22</color>
+    <color name="text_secondary">#647466</color>
+
+    <!-- Warna tambahan -->
+    <color name="warning_star">#E07A3F</color>
     <color name="white">#FFFFFF</color>
+
 </resources>
