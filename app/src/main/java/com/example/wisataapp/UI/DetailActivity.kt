@@ -1,11 +1,16 @@
 
 package com.example.wisataapp.UI
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.PagerSnapHelper
+import com.example.wisataapp.Adapter.DetailImageAdapter
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.databinding.ActivityDetailBinding
 
@@ -14,10 +19,8 @@ class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
     private lateinit var wisata: Wisata
 
-    // Penyimpanan data favorit
-    private val preferences by lazy {
-        getSharedPreferences("wisata_preferences", MODE_PRIVATE)
-    }
+    private val preferencesName = "wisata_preferences"
+    private val favoriteKey = "favorite_ids"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,154 +28,148 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Mengambil data wisata dari MainActivity
-        val dataWisata = intent.getParcelableExtra<Wisata>("EXTRA_WISATA")
-
-        if (dataWisata == null) {
-            Toast.makeText(
-                this,
-                "Data wisata tidak ditemukan",
-                Toast.LENGTH_SHORT
-            ).show()
-
-            finish()
-            return
+        // Mengambil data wisata
+        if (Build.VERSION.SDK_INT >= 33) {
+            wisata = intent.getParcelableExtra(
+                "EXTRA_WISATA",
+                Wisata::class.java
+            ) ?: run {
+                finish()
+                return
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            wisata = intent.getParcelableExtra("EXTRA_WISATA") ?: run {
+                finish()
+                return
+            }
         }
 
-        wisata = dataWisata
-
-        // Menampilkan data wisata
-        tampilkanDetailWisata()
-
-        // Mengatur kondisi tombol favorit
-        aturTombolFavorit()
-
-        // Tombol kembali
-        binding.btnBack.setOnClickListener {
-            finish()
-        }
-
-        // Tombol membuka Google Maps
-        binding.btnOpenMaps.setOnClickListener {
-            bukaGoogleMaps()
-        }
-
-        // Tombol membagikan lokasi
-        binding.btnShareLocation.setOnClickListener {
-            bagikanLokasi()
-        }
-
-        // Tombol simpan atau hapus favorit
-        binding.btnToggleFavorite.setOnClickListener {
-            ubahStatusFavorit()
-        }
+        tampilkanInformasi()
+        tampilkanGaleri()
+        aturFavorit()
+        aturTombol()
     }
 
-    // Menampilkan informasi wisata ke halaman detail
-    private fun tampilkanDetailWisata() {
-        binding.ivDetailWisata.setImageResource(wisata.gambarResId)
+    // Menampilkan informasi wisata
+    private fun tampilkanInformasi() {
         binding.tvDetailNama.text = wisata.nama
+        binding.tvDetailKategori.text = wisata.kategori
         binding.tvDetailLokasi.text = wisata.lokasi
+        binding.tvDetailLokasiMaps.text = wisata.lokasi
 
         binding.tvDetailRating.text =
             "★ ${wisata.rating} (${wisata.jumlahUlasan} ulasan)"
 
-        binding.tvDetailKategori.text = "Kategori: ${wisata.kategori}"
-        binding.tvDetailHarga.text = "Harga tiket: ${wisata.hargaTiket}"
-        binding.tvDetailJam.text = "Jam buka: ${wisata.jamBuka}"
+        binding.tvDetailJam.text = wisata.jamBuka
+        binding.tvDetailHarga.text = wisata.hargaTiket
+        binding.tvDetailHargaBottom.text = wisata.hargaTiket
         binding.tvDetailDeskripsi.text = wisata.deskripsi
     }
 
-    // Membuka lokasi wisata di aplikasi peta
-    private fun bukaGoogleMaps() {
-        val lokasiUri = Uri.parse(wisata.koordinatMaps)
-        val intent = Intent(Intent.ACTION_VIEW, lokasiUri)
+    // Menampilkan galeri gambar
+    private fun tampilkanGaleri() {
+        val daftarGambar = wisata.gambarResIds
 
-        try {
-            startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "Aplikasi peta tidak ditemukan",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+        binding.rvDetailImages.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+
+        binding.rvDetailImages.adapter = DetailImageAdapter(daftarGambar)
+
+        val snapHelper = PagerSnapHelper()
+        snapHelper.attachToRecyclerView(binding.rvDetailImages)
+
+        binding.tvImageCounter.text = "1 / ${daftarGambar.size}"
     }
 
-    // Membagikan informasi lokasi wisata
-    private fun bagikanLokasi() {
-        val koordinat = wisata.koordinatMaps
-            .substringAfter("geo:")
-            .substringBefore("?")
-
-        val linkMaps =
-            "https://www.google.com/maps/search/?api=1&query=$koordinat"
-
-        val teksBagikan = """
-            Yuk kunjungi ${wisata.nama}!
-            Lokasi: ${wisata.lokasi}
-            Google Maps: $linkMaps
-        """.trimIndent()
-
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, teksBagikan)
-        }
-
-        startActivity(
-            Intent.createChooser(intent, "Bagikan lokasi wisata")
+    // Mengatur tombol favorit
+    private fun aturFavorit() {
+        val preferences = getSharedPreferences(
+            preferencesName,
+            MODE_PRIVATE
         )
-    }
 
-    // Memeriksa apakah wisata sudah tersimpan sebagai favorit
-    private fun aturTombolFavorit() {
         val favoriteIds = preferences
-            .getStringSet("favorite_ids", emptySet())
-            ?: emptySet()
-
-        val sudahFavorit = favoriteIds.contains(wisata.id.toString())
-
-        binding.btnToggleFavorite.text = if (sudahFavorit) {
-            "Hapus dari Favorit"
-        } else {
-            "Simpan ke Favorit"
-        }
-    }
-
-    // Menyimpan atau menghapus wisata dari favorit
-    private fun ubahStatusFavorit() {
-        val favoriteIds = preferences
-            .getStringSet("favorite_ids", emptySet())
+            .getStringSet(favoriteKey, emptySet())
             ?.toMutableSet() ?: mutableSetOf()
 
-        val idWisata = wisata.id.toString()
+        perbaruiIkonFavorit(favoriteIds)
 
-        if (favoriteIds.contains(idWisata)) {
-            favoriteIds.remove(idWisata)
+        binding.btnToggleFavorite.setOnClickListener {
+            val id = wisata.id.toString()
 
-            binding.btnToggleFavorite.text = "Simpan ke Favorit"
+            if (favoriteIds.contains(id)) {
+                favoriteIds.remove(id)
+                Toast.makeText(this, "Dihapus dari favorit", Toast.LENGTH_SHORT).show()
+            } else {
+                favoriteIds.add(id)
+                Toast.makeText(this, "Ditambahkan ke favorit", Toast.LENGTH_SHORT).show()
+            }
 
-            Toast.makeText(
-                this,
-                "Wisata dihapus dari favorit",
-                Toast.LENGTH_SHORT
-            ).show()
+            preferences.edit()
+                .putStringSet(favoriteKey, favoriteIds)
+                .apply()
 
+            perbaruiIkonFavorit(favoriteIds)
+        }
+    }
+
+    private fun perbaruiIkonFavorit(favoriteIds: Set<String>) {
+        if (favoriteIds.contains(wisata.id.toString())) {
+            binding.btnToggleFavorite.setImageResource(
+                android.R.drawable.btn_star_big_on
+            )
         } else {
-            favoriteIds.add(idWisata)
+            binding.btnToggleFavorite.setImageResource(
+                android.R.drawable.btn_star_big_off
+            )
+        }
+    }
 
-            binding.btnToggleFavorite.text = "Hapus dari Favorit"
+    // Mengatur semua tombol
+    private fun aturTombol() {
 
-            Toast.makeText(
-                this,
-                "Wisata berhasil disimpan",
-                Toast.LENGTH_SHORT
-            ).show()
+        binding.btnBack.setOnClickListener {
+            finish()
         }
 
-        // Menyimpan perubahan ke SharedPreferences
-        preferences.edit()
-            .putStringSet("favorite_ids", favoriteIds)
-            .apply()
+        binding.btnOpenMaps.setOnClickListener {
+            try {
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(wisata.koordinatMaps)
+                )
+                startActivity(intent)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(
+                    this,
+                    "Tidak dapat membuka lokasi",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        binding.btnShareLocation.setOnClickListener {
+            val teks = """
+                Yuk kunjungi ${wisata.nama}!
+                Lokasi: ${wisata.lokasi}
+                ${wisata.koordinatMaps}
+            """.trimIndent()
+
+            val intent = Intent(Intent.ACTION_SEND)
+            intent.type = "text/plain"
+            intent.putExtra(Intent.EXTRA_TEXT, teks)
+
+            startActivity(
+                Intent.createChooser(intent, "Bagikan wisata melalui")
+            )
+        }
+
+        // Membuka halaman pemesanan tiket
+        binding.btnBookTicket.setOnClickListener {
+            val intent = Intent(this, BookingActivity::class.java)
+            intent.putExtra("EXTRA_WISATA", wisata)
+            startActivity(intent)
+        }
     }
 }

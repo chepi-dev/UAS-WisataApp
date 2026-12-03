@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.Model
 
 import android.os.Parcel
@@ -7,15 +8,21 @@ data class Wisata(
     val id: Int,
     val nama: String,
     val lokasi: String,
-    val kategori: String, // "Nature", "Culture", "Culinary"
+    val kategori: String,
     val hargaTiket: String,
     val jamBuka: String,
     val rating: String,
     val jumlahUlasan: String,
     val deskripsi: String,
     val koordinatMaps: String,
-    val gambarResId: Int
+    val gambarResId: Int,
+
+    // Kumpulan gambar untuk slide di halaman Detail
+    // Jika belum diisi, otomatis menggunakan gambarResId
+    val gambarResIds: ArrayList<Int> = arrayListOf(gambarResId)
+
 ) : Parcelable {
+
 
     constructor(parcel: Parcel) : this(
         id = parcel.readInt(),
@@ -28,8 +35,11 @@ data class Wisata(
         jumlahUlasan = parcel.readString().orEmpty(),
         deskripsi = parcel.readString().orEmpty(),
         koordinatMaps = parcel.readString().orEmpty(),
-        gambarResId = parcel.readInt()
+        gambarResId = parcel.readInt(),
+        gambarResIds = parcel.createIntArray()?.toCollection(ArrayList())
+            ?: arrayListOf()
     )
+
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(id)
@@ -43,12 +53,19 @@ data class Wisata(
         parcel.writeString(deskripsi)
         parcel.writeString(koordinatMaps)
         parcel.writeInt(gambarResId)
+        parcel.writeIntArray(gambarResIds.toIntArray())
     }
 
     override fun describeContents(): Int = 0
 
     companion object CREATOR : Parcelable.Creator<Wisata> {
-        override fun createFromParcel(parcel: Parcel): Wisata = Wisata(parcel)
-        override fun newArray(size: Int): Array<Wisata?> = arrayOfNulls(size)
+
+        override fun createFromParcel(parcel: Parcel): Wisata {
+            return Wisata(parcel)
+        }
+
+        override fun newArray(size: Int): Array<Wisata?> {
+            return arrayOfNulls(size)
+        }
     }
 }
