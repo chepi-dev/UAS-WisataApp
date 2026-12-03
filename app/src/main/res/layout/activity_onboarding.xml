@@ -30,16 +30,16 @@
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
-                    android:src="@drawable/ic_splash_logo"
+                    android:src="@drawable/logo_jelantara"
                     android:background="@drawable/bg_splash_logo"
                     android:padding="5dp"
-                    android:contentDescription="Logo WISATA" />
+                    android:contentDescription="Logo Jelantara" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="WISATA"
+                    android:text="JELANTARA"
                     android:textColor="@color/emerald_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -61,88 +61,232 @@
 
         </RelativeLayout>
 
-        <!-- Ruang kosong -->
-        <View
+        <!-- Area slide -->
+        <ViewFlipper
+            android:id="@+id/viewFlipper"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:flipInterval="3000"
+            android:measureAllChildren="false">
 
-        <!-- Foto wisata -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="210dp"
-            android:background="@drawable/bg_onboarding_image"
-            android:clipToOutline="true"
-            android:elevation="3dp">
-
-            <ImageView
+            <!-- SLIDE 1 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:src="@drawable/gunung_bromo"
-                android:scaleType="centerCrop"
-                android:contentDescription="Pemandangan Gunung Bromo" />
+                android:gravity="center"
+                android:orientation="vertical">
 
-            <!-- Label lokasi -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="210dp"
+                    android:background="@drawable/bg_onboarding_image"
+                    android:clipToOutline="true"
+                    android:elevation="3dp">
 
-            <!-- Label lokasi -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|start"
-                android:layout_margin="12dp"
-                android:background="@drawable/bg_onboarding_location"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/gunung_bromo"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Gunung Bromo" />
 
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@drawable/lokasii"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Ikon lokasi" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_margin="12dp"
+                        android:background="@drawable/bg_onboarding_location"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/lokasii"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Lokasi" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="Gunung Bromo, Jawa Timur"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+                </FrameLayout>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="Gunung Bromo, Jawa Timur"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center"
+                    android:text="Jelajahi Destinasi Menarik"
                     android:textColor="@color/text_primary"
-                    android:textSize="11sp" />
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Temukan keindahan wisata di seluruh Indonesia.\nJelajahi tempat-tempat menakjubkan\nuntuk pengalaman tak terlupakan."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
 
             </LinearLayout>
 
+            <!-- SLIDE 2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
 
-        </FrameLayout>
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="210dp"
+                    android:background="@drawable/bg_onboarding_image"
+                    android:clipToOutline="true"
+                    android:elevation="3dp">
 
-        <!-- Judul -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:gravity="center"
-            android:text="Jelajahi Destinasi Menarik"
-            android:textColor="@color/text_primary"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/prambanan"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Candi Prambanan" />
 
-        <!-- Deskripsi -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:lineSpacingExtra="3dp"
-            android:text="Temukan keindahan wisata di seluruh Indonesia.\nPesan tiket masuk resmi dengan mudah\ndan cepat."
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_margin="12dp"
+                        android:background="@drawable/bg_onboarding_location"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp">
 
-        <!-- Ruang kosong -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/lokasii"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Lokasi" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="Candi Prambanan, Yogyakarta"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center"
+                    android:text="Temukan Keindahan Budaya"
+                    android:textColor="@color/text_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Kenali kekayaan alam dan budaya Indonesia.\nKunjungi destinasi bersejarah\ndan nikmati pesona Nusantara."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <!-- SLIDE 3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="210dp"
+                    android:background="@drawable/bg_onboarding_image"
+                    android:clipToOutline="true"
+                    android:elevation="3dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/pantai_kelingking"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Pantai Kelingking" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_margin="12dp"
+                        android:background="@drawable/bg_onboarding_location"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/lokasii"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Lokasi" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="Pantai Kelingking, Bali"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center"
+                    android:text="Pesan Tiket dengan Mudah"
+                    android:textColor="@color/text_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Rencanakan perjalanan tanpa ribet.\nPilih destinasi, tentukan jadwal,\ndan pesan tiket dengan praktis."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+        </ViewFlipper>
 
         <!-- Indikator halaman -->
         <LinearLayout
@@ -154,17 +298,20 @@
             android:orientation="horizontal">
 
             <View
+                android:id="@+id/indicator1"
                 android:layout_width="22dp"
                 android:layout_height="7dp"
                 android:background="@drawable/bg_onboarding_indicator_active" />
 
             <View
+                android:id="@+id/indicator2"
                 android:layout_width="7dp"
                 android:layout_height="7dp"
                 android:layout_marginStart="7dp"
                 android:background="@drawable/bg_onboarding_indicator" />
 
             <View
+                android:id="@+id/indicator3"
                 android:layout_width="7dp"
                 android:layout_height="7dp"
                 android:layout_marginStart="7dp"

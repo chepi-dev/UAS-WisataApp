@@ -54,7 +54,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_splash_logo"
+                android:src="@drawable/logo_jelantara"
                 android:contentDescription="Logo WISATA" />
 
         </FrameLayout>

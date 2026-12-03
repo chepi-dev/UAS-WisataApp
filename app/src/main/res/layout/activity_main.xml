@@ -35,8 +35,7 @@
                 <ImageView
                     android:layout_width="42dp"
                     android:layout_height="42dp"
-                    android:src="@android:drawable/ic_menu_compass"
-                    android:tint="@color/emerald_primary"
+                    android:src="@drawable/icon_jelantara"
                     android:contentDescription="Logo WISATA" />
 
                 <LinearLayout
@@ -49,7 +48,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="WISATA"
+                        android:text="JELANTARA"
                         android:textColor="@color/emerald_primary"
                         android:textSize="21sp"
                         android:textStyle="bold" />
@@ -57,7 +56,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Jelajahi keindahan Indonesia"
+                        android:text="Cerita Indah di Setiap perjalanan"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
 
@@ -68,8 +67,9 @@
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@android:drawable/ic_dialog_info"
-                    android:tint="@color/emerald_primary"
+                    android:src="@drawable/notification"
+                    android:scaleType="centerInside"
+                    android:padding="9dp"
                     android:contentDescription="Notifikasi" />
 
             </LinearLayout>

@@ -46,9 +46,13 @@
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         android:background="@drawable/bg_category"
-                        android:src="@android:drawable/ic_media_previous"
+                        android:src="@drawable/icon_kembali"
+                        android:scaleType="centerInside"
+                        android:padding="10dp"
                         android:contentDescription="Kembali"
-                        app:tint="@color/text_primary" />
+                        android:visibility="visible"
+                        android:clickable="true"
+                        android:focusable="true" />
 
                     <View
                         android:layout_width="0dp"
@@ -57,22 +61,24 @@
 
                     <ImageButton
                         android:id="@+id/btn_share_location"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:layout_marginEnd="10dp"
                         android:background="@drawable/bg_category"
-                        android:src="@android:drawable/ic_menu_share"
-                        android:contentDescription="Bagikan wisata"
-                        app:tint="@color/text_primary" />
+                        android:src="@drawable/icon_bagikan"
+                        android:scaleType="centerInside"
+                        android:padding="10dp"
+                        android:contentDescription="Bagikan wisata" />
 
                     <ImageButton
                         android:id="@+id/btn_toggle_favorite"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         android:background="@drawable/bg_category"
-                        android:src="@android:drawable/btn_star_big_off"
-                        android:contentDescription="Favorit"
-                        app:tint="@color/emerald_accent" />
+                        android:src="@drawable/like"
+                        android:scaleType="centerInside"
+                        android:padding="10dp"
+                        android:contentDescription="Favorit" />
 
                 </LinearLayout>
 

@@ -49,6 +49,14 @@
             android:name=".UI.BookingActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".UI.RegistrationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.LoginActivity"
+            android:exported="false" />
+
 
     </application>
 

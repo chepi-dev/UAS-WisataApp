@@ -30,10 +30,22 @@ class SplashActivity : AppCompatActivity() {
                 false
             )
 
-            if (onboardingSelesai) {
-                startActivity(Intent(this, MainActivity::class.java))
-            } else {
+            val sudahLogin = preferences.getBoolean(
+                "is_logged_in",
+                false
+            )
+
+            if (!onboardingSelesai) {
+                // Pengguna baru masuk ke Onboarding
                 startActivity(Intent(this, OnboardingActivity::class.java))
+
+            } else if (!sudahLogin) {
+                // Onboarding selesai, tetapi belum login
+                startActivity(Intent(this, LoginActivity::class.java))
+
+            } else {
+                // Pengguna sudah login atau masuk sebagai tamu
+                startActivity(Intent(this, MainActivity::class.java))
             }
 
             finish()
