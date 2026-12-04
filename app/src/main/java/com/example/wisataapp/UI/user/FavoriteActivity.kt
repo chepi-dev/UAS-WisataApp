@@ -1,5 +1,5 @@
 
-package com.example.wisataapp.UI
+package com.example.wisataapp.UI.user
 
 import android.content.Intent
 import android.os.Bundle
@@ -10,6 +10,7 @@ import com.example.wisataapp.Adapter.FavoriteAdapter
 import com.example.wisataapp.Data.DataDummy
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.databinding.ActivityFavoriteBinding
+import com.example.wisataapp.R
 
 class FavoriteActivity : AppCompatActivity() {
 

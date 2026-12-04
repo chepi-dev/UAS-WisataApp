@@ -1,5 +1,5 @@
 
-package com.example.wisataapp.UI
+package com.example.wisataapp.UI.auth
 
 import android.content.Intent
 import android.os.Bundle

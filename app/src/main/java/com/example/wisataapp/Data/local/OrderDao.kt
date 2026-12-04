@@ -1,0 +1,78 @@
+package com.example.wisataapp.Data.local
+
+import android.content.ContentValues
+import android.content.Context
+import com.example.wisataapp.Model.Order
+
+class OrderDao(context: Context) {
+
+    private val dbHelper = AppDatabase.getInstance(context)
+
+    fun insertOrder(order: Order): Long {
+        val db = dbHelper.writableDatabase
+        val values = ContentValues().apply {
+            put("bookingCode", order.bookingCode)
+            put("userEmail", order.userEmail)
+            put("wisataId", order.wisataId)
+            put("wisataNama", order.wisataNama)
+            put("wisataLokasi", order.wisataLokasi)
+            put("gambarResId", order.gambarResId)
+            put("tanggalKunjungan", order.tanggalKunjungan)
+            put("jumlahTiket", order.jumlahTiket)
+            put("totalBayar", order.totalBayar)
+            put("metodeBayar", order.metodeBayar)
+            put("status", order.status)
+            put("rating", order.rating)
+            put("ulasan", order.ulasan)
+        }
+        return db.insert(AppDatabase.TABLE_ORDERS, null, values)
+    }
+
+    fun getOrdersByUser(userEmail: String): List<Order> {
+        val list = mutableListOf<Order>()
+        val db = dbHelper.readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT * FROM ${AppDatabase.TABLE_ORDERS} WHERE userEmail = ?",
+            arrayOf(userEmail)
+        )
+        if (cursor.moveToFirst()) {
+            do {
+                list.add(
+                    Order(
+                        bookingCode = cursor.getString(cursor.getColumnIndexOrThrow("bookingCode")),
+                        userEmail = cursor.getString(cursor.getColumnIndexOrThrow("userEmail")),
+                        wisataId = cursor.getInt(cursor.getColumnIndexOrThrow("wisataId")),
+                        wisataNama = cursor.getString(cursor.getColumnIndexOrThrow("wisataNama")),
+                        wisataLokasi = cursor.getString(cursor.getColumnIndexOrThrow("wisataLokasi")),
+                        gambarResId = cursor.getInt(cursor.getColumnIndexOrThrow("gambarResId")),
+                        tanggalKunjungan = cursor.getString(cursor.getColumnIndexOrThrow("tanggalKunjungan")),
+                        jumlahTiket = cursor.getInt(cursor.getColumnIndexOrThrow("jumlahTiket")),
+                        totalBayar = cursor.getLong(cursor.getColumnIndexOrThrow("totalBayar")),
+                        metodeBayar = cursor.getString(cursor.getColumnIndexOrThrow("metodeBayar")),
+                        status = cursor.getString(cursor.getColumnIndexOrThrow("status")),
+                        rating = cursor.getFloat(cursor.getColumnIndexOrThrow("rating")),
+                        ulasan = cursor.getString(cursor.getColumnIndexOrThrow("ulasan"))
+                    )
+                )
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return list.reversed()
+    }
+
+    fun updateOrderStatus(bookingCode: String, newStatus: String): Int {
+        val db = dbHelper.writableDatabase
+        val values = ContentValues().apply { put("status", newStatus) }
+        return db.update(AppDatabase.TABLE_ORDERS, values, "bookingCode = ?", arrayOf(bookingCode))
+    }
+
+    fun submitRating(bookingCode: String, rating: Float, ulasan: String): Int {
+        val db = dbHelper.writableDatabase
+        val values = ContentValues().apply {
+            put("rating", rating)
+            put("ulasan", ulasan)
+            put("status", "Selesai")
+        }
+        return db.update(AppDatabase.TABLE_ORDERS, values, "bookingCode = ?", arrayOf(bookingCode))
+    }
+}

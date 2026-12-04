@@ -12,51 +12,62 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WisataApp">
 
-        <!-- Splash Screen: halaman pertama saat aplikasi dibuka -->
+        <!-- Auth & Pembuka -->
         <activity
-            android:name=".UI.SplashActivity"
+            android:name=".UI.auth.SplashActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
-        <!-- Onboarding: halaman pengenalan aplikasi -->
         <activity
-            android:name=".UI.OnboardingActivity"
+            android:name=".UI.auth.OnboardingActivity"
             android:exported="false" />
 
-        <!-- Halaman Beranda -->
         <activity
-            android:name=".UI.MainActivity"
+            android:name=".UI.auth.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.auth.RegistrationActivity"
+            android:exported="false" />
+
+        <!-- Modul User -->
+        <activity
+            android:name=".UI.user.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Halaman Detail Wisata -->
         <activity
-            android:name=".UI.DetailActivity"
-            android:exported="false" />
-
-        <!-- Halaman Favorit -->
-        <activity
-            android:name=".UI.FavoriteActivity"
+            android:name=".UI.user.DetailActivity"
             android:exported="false" />
 
         <activity
-            android:name=".UI.BookingActivity"
+            android:name=".UI.user.FavoriteActivity"
             android:exported="false" />
 
         <activity
-            android:name=".UI.RegistrationActivity"
+            android:name=".UI.user.BookingActivity"
             android:exported="false" />
 
         <activity
-            android:name=".UI.LoginActivity"
+            android:name=".UI.user.AboutActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".UI.user.PaymentActivity"
+            android:exported="false" />
+
+        <!-- Modul Admin (CRUD Wisata) -->
+        <activity
+            android:name=".UI.admin.AdminDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.admin.FormWisataActivity"
+            android:exported="false" />
 
     </application>
 

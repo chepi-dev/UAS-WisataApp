@@ -1,5 +1,4 @@
-
-package com.example.wisataapp.UI
+package com.example.wisataapp.UI.auth
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,16 +8,25 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.wisataapp.Data.SessionManager
+import com.example.wisataapp.Data.local.UserDao
 import com.example.wisataapp.R
+import com.example.wisataapp.UI.admin.AdminDashboardActivity
+import com.example.wisataapp.UI.user.MainActivity
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var etEmail: EditText
     private lateinit var etPassword: EditText
+    private lateinit var userDao: UserDao
+    private lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
+        userDao = UserDao(this)
+        sessionManager = SessionManager(this)
 
         etEmail = findViewById(R.id.et_email)
         etPassword = findViewById(R.id.et_password)
@@ -28,29 +36,21 @@ class LoginActivity : AppCompatActivity() {
         val tvRegister = findViewById<TextView>(R.id.tv_go_register)
         val tvForgot = findViewById<TextView>(R.id.tv_forgot_password)
 
-        // Tombol Masuk
         btnLogin.setOnClickListener {
             prosesLogin()
         }
 
-        // Masuk sebagai Tamu
         btnGuest.setOnClickListener {
-            masukKeBeranda()
+            sessionManager.saveSession("Tamu Jelantara", "tamu@jelantara.id", "user")
+            masukKeBerandaUser()
         }
 
-        // Pindah ke halaman pendaftaran
         tvRegister.setOnClickListener {
-            val intent = Intent(this, RegistrationActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, RegistrationActivity::class.java))
         }
 
-        // Lupa kata sandi
         tvForgot.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Fitur lupa kata sandi belum tersedia",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(this, "Gunakan akun terdaftar atau admin@jelantara.id (admin123)", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -59,11 +59,7 @@ class LoginActivity : AppCompatActivity() {
         val password = etPassword.text.toString()
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(
-                this,
-                "Email dan kata sandi harus diisi",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(this, "Email dan kata sandi harus diisi", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -72,18 +68,24 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(
-            this,
-            "Login demo berhasil",
-            Toast.LENGTH_SHORT
-        ).show()
+        val user = userDao.loginUser(email, password)
+        if (user != null) {
+            sessionManager.saveSession(user.nama, user.email, user.role)
+            Toast.makeText(this, "Selamat datang, ${user.nama}!", Toast.LENGTH_SHORT).show()
 
-        masukKeBeranda()
+            if (user.role == "admin") {
+                startActivity(Intent(this, AdminDashboardActivity::class.java))
+                finish()
+            } else {
+                masukKeBerandaUser()
+            }
+        } else {
+            Toast.makeText(this, "Email atau kata sandi salah", Toast.LENGTH_SHORT).show()
+        }
     }
 
-    private fun masukKeBeranda() {
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
+    private fun masukKeBerandaUser() {
+        startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
 }

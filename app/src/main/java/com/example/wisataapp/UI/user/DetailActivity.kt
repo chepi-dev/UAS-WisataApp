@@ -1,5 +1,5 @@
 
-package com.example.wisataapp.UI
+package com.example.wisataapp.UI.user
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
