@@ -189,22 +189,25 @@ class BookingActivity : AppCompatActivity() {
         }
 
         btnContinue.setOnClickListener {
-
             if (tanggalKunjungan.isEmpty()) {
                 Toast.makeText(
                     this,
                     "Silakan pilih tanggal kunjungan terlebih dahulu",
                     Toast.LENGTH_SHORT
                 ).show()
-
                 return@setOnClickListener
             }
 
-            Toast.makeText(
-                this,
-                "Pemesanan tiket berhasil disiapkan. Fitur pembayaran menyusul.",
-                Toast.LENGTH_LONG
-            ).show()
+            val subtotal = hargaTiket * jumlahTiket
+            val totalBayar = subtotal + biayaLayanan
+
+            val intent = android.content.Intent(this, PaymentActivity::class.java).apply {
+                putExtra("EXTRA_WISATA", wisata)
+                putExtra("EXTRA_TANGGAL", tanggalKunjungan)
+                putExtra("EXTRA_JUMLAH", jumlahTiket)
+                putExtra("EXTRA_TOTAL", totalBayar)
+            }
+            startActivity(intent)
         }
     }
 }
