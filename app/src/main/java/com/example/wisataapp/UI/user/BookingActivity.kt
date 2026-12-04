@@ -1,6 +1,8 @@
+
 package com.example.wisataapp.UI.user
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
@@ -46,7 +48,6 @@ class BookingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_booking)
 
-        // Menghubungkan komponen XML
         ivDestination = findViewById(R.id.iv_booking_destination)
         tvCategory = findViewById(R.id.tv_booking_category)
         tvName = findViewById(R.id.tv_booking_name)
@@ -63,7 +64,6 @@ class BookingActivity : AppCompatActivity() {
         btnIncrease = findViewById(R.id.btn_increase)
         btnContinue = findViewById(R.id.btn_continue_payment)
 
-        // Mengambil data wisata dari DetailActivity
         val dataWisata: Wisata? = if (Build.VERSION.SDK_INT >= 33) {
             intent.getParcelableExtra("EXTRA_WISATA", Wisata::class.java)
         } else {
@@ -71,7 +71,6 @@ class BookingActivity : AppCompatActivity() {
             intent.getParcelableExtra("EXTRA_WISATA")
         }
 
-        // Memeriksa apakah data wisata tersedia
         if (dataWisata == null) {
             Toast.makeText(
                 this,
@@ -85,7 +84,6 @@ class BookingActivity : AppCompatActivity() {
 
         wisata = dataWisata
 
-        // Mengambil harga tiket
         hargaTiket = wisata.hargaTiket
             .filter { it.isDigit() }
             .toLongOrNull() ?: 0L
@@ -97,13 +95,11 @@ class BookingActivity : AppCompatActivity() {
         hitungTotal()
     }
 
-    // Format harga Rupiah
     private fun formatRupiah(nilai: Long): String {
         val format = NumberFormat.getNumberInstance(Locale("id", "ID"))
         return "Rp ${format.format(nilai)}"
     }
 
-    // Menampilkan informasi destinasi
     private fun tampilkanDestinasi() {
         ivDestination.setImageResource(wisata.gambarResId)
         tvCategory.text = wisata.kategori
@@ -112,7 +108,6 @@ class BookingActivity : AppCompatActivity() {
         tvPrice.text = "${formatRupiah(hargaTiket)} / orang"
     }
 
-    // Memilih tanggal kunjungan
     private fun aturTanggal() {
         tvDate.setOnClickListener {
             val kalender = Calendar.getInstance()
@@ -141,9 +136,7 @@ class BookingActivity : AppCompatActivity() {
         }
     }
 
-    // Mengatur jumlah tiket
     private fun aturJumlahTiket() {
-
         btnIncrease.setOnClickListener {
             if (jumlahTiket < 20) {
                 jumlahTiket++
@@ -170,7 +163,6 @@ class BookingActivity : AppCompatActivity() {
         hitungTotal()
     }
 
-    // Menghitung total pembayaran
     private fun hitungTotal() {
         val subtotal = hargaTiket * jumlahTiket
         val total = subtotal + biayaLayanan
@@ -180,32 +172,34 @@ class BookingActivity : AppCompatActivity() {
         tvTotal.text = formatRupiah(total)
     }
 
-    // Mengatur tombol
     private fun aturTombol() {
-
         btnBack.setOnClickListener {
             finish()
         }
 
         btnContinue.setOnClickListener {
+
             if (tanggalKunjungan.isEmpty()) {
                 Toast.makeText(
                     this,
                     "Silakan pilih tanggal kunjungan terlebih dahulu",
                     Toast.LENGTH_SHORT
                 ).show()
+
                 return@setOnClickListener
             }
 
             val subtotal = hargaTiket * jumlahTiket
-            val totalBayar = subtotal + biayaLayanan
+            val total = subtotal + biayaLayanan
 
-            val intent = android.content.Intent(this, PaymentActivity::class.java).apply {
-                putExtra("EXTRA_WISATA", wisata)
-                putExtra("EXTRA_TANGGAL", tanggalKunjungan)
-                putExtra("EXTRA_JUMLAH", jumlahTiket)
-                putExtra("EXTRA_TOTAL", totalBayar)
-            }
+            val intent = Intent(this, PaymentActivity::class.java)
+
+            // Mengirim data wisata dan pesanan
+            intent.putExtra("EXTRA_WISATA", wisata)
+            intent.putExtra("EXTRA_TANGGAL", tanggalKunjungan)
+            intent.putExtra("EXTRA_JUMLAH", jumlahTiket)
+            intent.putExtra("EXTRA_TOTAL", total)
+
             startActivity(intent)
         }
     }

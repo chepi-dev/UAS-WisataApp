@@ -134,22 +134,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.navOrders.setOnClickListener {
-            Toast.makeText(this, "Halaman Pesanan segera aktif", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, MyOrdersActivity::class.java))
         }
 
         binding.navProfile.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Profil Pengguna")
-                .setMessage("Nama: ${sessionManager.getUserName()}\nEmail: ${sessionManager.getUserEmail()}")
-                .setPositiveButton("Keluar (Logout)") { _, _ ->
-                    sessionManager.logout()
-                    val intent = Intent(this, LoginActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    }
-                    startActivity(intent)
-                }
-                .setNegativeButton("Tutup", null)
-                .show()
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
     }
 

@@ -60,7 +60,23 @@
             android:name=".UI.user.PaymentActivity"
             android:exported="false" />
 
-        <!-- Modul Admin (CRUD Wisata) -->
+        <activity
+            android:name=".UI.user.MyOrdersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.user.ETicketActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.user.ProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.user.PaymentFailedActivity"
+            android:exported="false" />
+
+        <!-- Modul Admin -->
         <activity
             android:name=".UI.admin.AdminDashboardActivity"
             android:exported="false" />
@@ -68,6 +84,23 @@
         <activity
             android:name=".UI.admin.FormWisataActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".UI.admin.AdminOrdersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.admin.AdminUsersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.admin.AdminManageWisataActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.admin.AdminProfileActivity"
+            android:exported="false" />
+
 
     </application>
 
