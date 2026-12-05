@@ -166,7 +166,24 @@ class DetailActivity : AppCompatActivity() {
         }
 
         // Membuka halaman pemesanan tiket
+        // Membuka halaman pemesanan tiket (Wajib Login)
         binding.btnBookTicket.setOnClickListener {
+            val sessionManager = com.example.wisataapp.Data.SessionManager(this)
+            val emailAktif = sessionManager.getUserEmail()
+
+            if (!sessionManager.isLoggedIn() || emailAktif.isEmpty() || emailAktif == "tamu@jelantara.id") {
+                androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Login Diperlukan")
+                    .setMessage("Silakan login atau daftar akun terlebih dahulu agar riwayat pemesanan dan e-ticket tersimpan pada akun Anda.")
+                    .setPositiveButton("Login Sekarang") { _, _ ->
+                        val intentLogin = Intent(this, com.example.wisataapp.UI.auth.LoginActivity::class.java)
+                        startActivity(intentLogin)
+                    }
+                    .setNegativeButton("Batal", null)
+                    .show()
+                return@setOnClickListener
+            }
+
             val intent = Intent(this, BookingActivity::class.java)
             intent.putExtra("EXTRA_WISATA", wisata)
             startActivity(intent)

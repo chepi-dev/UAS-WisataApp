@@ -1,4 +1,3 @@
-
 package com.example.wisataapp.UI.user
 
 import android.content.Intent
@@ -33,7 +32,9 @@ class PaymentActivity : AppCompatActivity() {
 
     private lateinit var wisata: Wisata
 
+    private var namaPemesan = ""
     private var tanggal = ""
+    private var durasiHari = 1
     private var jumlah = 1
     private var totalPembayaran = 0L
 
@@ -65,24 +66,22 @@ class PaymentActivity : AppCompatActivity() {
         }
 
         if (dataWisata == null) {
-            Toast.makeText(
-                this,
-                "Data wisata tidak ditemukan",
-                Toast.LENGTH_SHORT
-            ).show()
-
+            Toast.makeText(this, "Data wisata tidak ditemukan", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
+        val sessionManager = SessionManager(this)
         wisata = dataWisata
+        namaPemesan = intent.getStringExtra("EXTRA_NAMA_PEMESAN") ?: sessionManager.getUserName()
         tanggal = intent.getStringExtra("EXTRA_TANGGAL") ?: ""
+        durasiHari = intent.getIntExtra("EXTRA_DURASI_HARI", 1)
         jumlah = intent.getIntExtra("EXTRA_JUMLAH", 1)
         totalPembayaran = intent.getLongExtra("EXTRA_TOTAL", 0L)
     }
 
     private fun formatRupiah(nilai: Long): String {
-        val format = NumberFormat.getNumberInstance(Locale("id", "ID"))
+        val format = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
         return "Rp ${format.format(nilai)}"
     }
 
@@ -90,14 +89,12 @@ class PaymentActivity : AppCompatActivity() {
         ivDestination.setImageResource(wisata.gambarResId)
         tvName.text = wisata.nama
         tvDate.text = tanggal
-        tvGuest.text = "$jumlah Pengunjung"
+        tvGuest.text = "$namaPemesan • $jumlah Pengunjung ($durasiHari Hari)"
         tvTotal.text = formatRupiah(totalPembayaran)
     }
 
     private fun aturTombol() {
-        btnBack.setOnClickListener {
-            finish()
-        }
+        btnBack.setOnClickListener { finish() }
 
         btnPay.setOnClickListener {
             val metodePembayaran = when (rgPaymentMethod.checkedRadioButtonId) {
@@ -108,12 +105,7 @@ class PaymentActivity : AppCompatActivity() {
             }
 
             if (metodePembayaran.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "Silakan pilih metode pembayaran",
-                    Toast.LENGTH_SHORT
-                ).show()
-
+                Toast.makeText(this, "Silakan pilih metode pembayaran", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -131,6 +123,7 @@ class PaymentActivity : AppCompatActivity() {
         val orderBaru = Order(
             bookingCode = kodeBooking,
             userEmail = sessionManager.getUserEmail(),
+            namaPemesan = namaPemesan,
             wisataId = wisata.id,
             wisataNama = wisata.nama,
             wisataLokasi = wisata.lokasi,
@@ -145,31 +138,33 @@ class PaymentActivity : AppCompatActivity() {
         val hasilSimpan = orderDao.insertOrder(orderBaru)
 
         if (hasilSimpan == -1L) {
-            val intentGagal = Intent(this, PaymentFailedActivity::class.java)
-
-            intentGagal.putExtra("EXTRA_NAMA_WISATA", wisata.nama)
-            intentGagal.putExtra("EXTRA_TOTAL", totalPembayaran)
-            intentGagal.putExtra("EXTRA_METODE", metodePembayaran)
-            intentGagal.putExtra("EXTRA_WISATA", wisata)
-            intentGagal.putExtra("EXTRA_TANGGAL", tanggal)
-            intentGagal.putExtra("EXTRA_JUMLAH", jumlah)
-
+            val intentGagal = Intent(this, PaymentFailedActivity::class.java).apply {
+                putExtra("EXTRA_NAMA_WISATA", wisata.nama)
+                putExtra("EXTRA_NAMA_PEMESAN", namaPemesan)
+                putExtra("EXTRA_TOTAL", totalPembayaran)
+                putExtra("EXTRA_METODE", metodePembayaran)
+                putExtra("EXTRA_WISATA", wisata)
+                putExtra("EXTRA_TANGGAL", tanggal)
+                putExtra("EXTRA_DURASI_HARI", durasiHari)
+                putExtra("EXTRA_JUMLAH", jumlah)
+            }
             startActivity(intentGagal)
             finish()
             return
         }
 
-        val intent = Intent(this, ETicketActivity::class.java)
-
-        intent.putExtra("EXTRA_KODE_BOOKING", kodeBooking)
-        intent.putExtra("EXTRA_NAMA_WISATA", wisata.nama)
-        intent.putExtra("EXTRA_LOKASI", wisata.lokasi)
-        intent.putExtra("EXTRA_GAMBAR", wisata.gambarResId)
-        intent.putExtra("EXTRA_TANGGAL", tanggal)
-        intent.putExtra("EXTRA_JUMLAH", jumlah)
-        intent.putExtra("EXTRA_TOTAL", totalPembayaran)
-        intent.putExtra("EXTRA_METODE", metodePembayaran)
-
+        val intent = Intent(this, ETicketActivity::class.java).apply {
+            putExtra("EXTRA_KODE_BOOKING", kodeBooking)
+            putExtra("EXTRA_NAMA_PEMESAN", namaPemesan)
+            putExtra("EXTRA_NAMA_WISATA", wisata.nama)
+            putExtra("EXTRA_LOKASI", wisata.lokasi)
+            putExtra("EXTRA_GAMBAR", wisata.gambarResId)
+            putExtra("EXTRA_TANGGAL", tanggal)
+            putExtra("EXTRA_DURASI_HARI", durasiHari)
+            putExtra("EXTRA_JUMLAH", jumlah)
+            putExtra("EXTRA_TOTAL", totalPembayaran)
+            putExtra("EXTRA_METODE", metodePembayaran)
+        }
         startActivity(intent)
         finish()
     }

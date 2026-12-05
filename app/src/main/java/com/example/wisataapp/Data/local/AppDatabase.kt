@@ -1,4 +1,3 @@
-
 package com.example.wisataapp.Data.local
 
 import android.content.ContentValues
@@ -16,11 +15,9 @@ class AppDatabase(context: Context) :
     ) {
 
     companion object {
-
         private const val DATABASE_NAME = "jelantara.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
 
-        // Nama Tabel
         const val TABLE_WISATA = "wisata"
         const val TABLE_USERS = "users"
         const val TABLE_ORDERS = "orders"
@@ -38,7 +35,6 @@ class AppDatabase(context: Context) :
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-
         // 1. Tabel Destinasi Wisata
         db.execSQL("""
             CREATE TABLE $TABLE_WISATA (
@@ -72,6 +68,7 @@ class AppDatabase(context: Context) :
             CREATE TABLE $TABLE_ORDERS (
                 bookingCode TEXT PRIMARY KEY,
                 userEmail TEXT NOT NULL,
+                namaPemesan TEXT DEFAULT '',
                 wisataId INTEGER NOT NULL,
                 wisataNama TEXT NOT NULL,
                 wisataLokasi TEXT NOT NULL,
@@ -86,74 +83,40 @@ class AppDatabase(context: Context) :
             )
         """.trimIndent())
 
-        // Masukkan data awal
         seedInitialData(db)
     }
 
-    override fun onUpgrade(
-        db: SQLiteDatabase,
-        oldVersion: Int,
-        newVersion: Int
-    ) {
-
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         db.execSQL("DROP TABLE IF EXISTS $TABLE_WISATA")
         db.execSQL("DROP TABLE IF EXISTS $TABLE_USERS")
         db.execSQL("DROP TABLE IF EXISTS $TABLE_ORDERS")
-
         onCreate(db)
     }
 
-    // Memperbarui ID gambar setiap database dibuka
     override fun onOpen(db: SQLiteDatabase) {
         super.onOpen(db)
-
-        // Pastikan database bisa ditulis
-        if (db.isReadOnly) {
-            return
-        }
+        if (db.isReadOnly) return
 
         val daftarWisata = DataDummy.getListWisata()
-
         for (item in daftarWisata) {
-
             val values = ContentValues().apply {
                 put("gambarResId", item.gambarResId)
             }
-
-            // Perbarui gambar pada tabel wisata
-            db.update(
-                TABLE_WISATA,
-                values,
-                "nama = ?",
-                arrayOf(item.nama)
-            )
-
-            // Perbarui gambar pada riwayat pesanan
-            db.update(
-                TABLE_ORDERS,
-                values,
-                "wisataNama = ?",
-                arrayOf(item.nama)
-            )
+            db.update(TABLE_WISATA, values, "nama = ?", arrayOf(item.nama))
+            db.update(TABLE_ORDERS, values, "wisataNama = ?", arrayOf(item.nama))
         }
     }
 
-    // Mengisi data awal
     private fun seedInitialData(db: SQLiteDatabase) {
-
-        // Akun Admin Default
         val adminValues = ContentValues().apply {
             put("nama", "Admin Jelantara")
             put("email", "admin@jelantara.id")
             put("password", "admin123")
             put("role", "admin")
         }
-
         db.insert(TABLE_USERS, null, adminValues)
 
-        // Memasukkan data wisata dari DataDummy
         for (item in DataDummy.getListWisata()) {
-
             val values = ContentValues().apply {
                 put("nama", item.nama)
                 put("lokasi", item.lokasi)
@@ -166,7 +129,6 @@ class AppDatabase(context: Context) :
                 put("koordinatMaps", item.koordinatMaps)
                 put("gambarResId", item.gambarResId)
             }
-
             db.insert(TABLE_WISATA, null, values)
         }
     }

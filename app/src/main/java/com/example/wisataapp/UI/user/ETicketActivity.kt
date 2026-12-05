@@ -49,8 +49,8 @@ class ETicketActivity : AppCompatActivity() {
     }
 
     private fun tampilkanDataTiket() {
-
         val kodeBooking = intent.getStringExtra("EXTRA_KODE_BOOKING") ?: "-"
+        val namaPemesan = intent.getStringExtra("EXTRA_NAMA_PEMESAN") ?: "Pengunjung"
         val namaWisata = intent.getStringExtra("EXTRA_NAMA_WISATA") ?: "-"
         val lokasi = intent.getStringExtra("EXTRA_LOKASI") ?: "-"
         val gambar = intent.getIntExtra("EXTRA_GAMBAR", 0)
@@ -63,10 +63,10 @@ class ETicketActivity : AppCompatActivity() {
         tvNamaWisata.text = namaWisata
         tvLokasi.text = lokasi
         tvTanggal.text = tanggal
-        tvJumlah.text = "$jumlah Tiket"
+        tvJumlah.text = "$namaPemesan • $jumlah Tiket"
         tvMetode.text = metode
 
-        val format = NumberFormat.getNumberInstance(Locale("id", "ID"))
+        val format = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
         tvTotal.text = "Rp ${format.format(total)}"
 
         if (gambar != 0) {

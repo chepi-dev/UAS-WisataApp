@@ -125,7 +125,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Rp 50.000 / orang"
+                            android:text="Rp 50.000 / orang / hari"
                             android:textColor="@color/emerald_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -134,13 +134,13 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Tanggal kunjungan -->
+            <!-- Data Pemesan -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="24dp"
-                android:text="Tanggal Kunjungan"
+                android:text="Nama Pemesan"
                 android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -154,12 +154,49 @@
                 app:cardCornerRadius="15dp"
                 app:cardElevation="1dp">
 
+                <EditText
+                    android:id="@+id/et_booking_customer_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Masukkan nama lengkap pemesan"
+                    android:inputType="textPersonName"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="14sp" />
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Tanggal kunjungan (Bisa pilih > 1 hari) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="24dp"
+                android:text="Tanggal Kunjungan (1 atau Beberapa Hari)"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_booking_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="15dp"
+                app:cardElevation="1dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="58dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="62dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="15dp">
+                    android:paddingHorizontal="15dp"
+                    android:paddingVertical="10dp">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -168,15 +205,32 @@
                         android:textColor="@color/emerald_primary"
                         android:textSize="22sp" />
 
-                    <TextView
-                        android:id="@+id/tv_booking_date"
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="Pilih tanggal kunjungan"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_booking_date"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Pilih rentang tanggal kunjungan"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_booking_duration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Ketuk untuk memilih 1 hari atau lebih"
+                            android:textColor="@color/emerald_primary"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
 
                     <ImageView
                         android:layout_width="22dp"
@@ -241,7 +295,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Berlaku untuk satu pengunjung"
+                            android:text="Berlaku untuk satu pengunjung per hari"
                             android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
 
@@ -310,10 +364,11 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:id="@+id/tv_booking_subtotal_label"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Harga tiket"
+                            android:text="Harga tiket (1 org x 1 hari)"
                             android:textColor="@color/text_secondary"
                             android:textSize="13sp" />
 

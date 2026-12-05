@@ -1,10 +1,12 @@
-
 package com.example.wisataapp.UI.user
 
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -68,14 +70,11 @@ class MyOrdersActivity : AppCompatActivity() {
 
     private fun loadOrders() {
         val email = sessionManager.getUserEmail()
-
         allOrders = orderDao.getOrdersByUser(email)
-
         showOrders()
     }
 
     private fun setupTabs() {
-
         tabAll.setOnClickListener {
             selectedTab = "All"
             updateTabStyle()
@@ -96,58 +95,25 @@ class MyOrdersActivity : AppCompatActivity() {
     }
 
     private fun updateTabStyle() {
-
         tabAll.setBackgroundResource(
-            if (selectedTab == "All") {
-                R.drawable.bg_tab_selected
-            } else {
-                R.drawable.bg_tab_unselected
-            }
+            if (selectedTab == "All") R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
         )
-
         tabActive.setBackgroundResource(
-            if (selectedTab == "Aktif") {
-                R.drawable.bg_tab_selected
-            } else {
-                R.drawable.bg_tab_unselected
-            }
+            if (selectedTab == "Aktif") R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
         )
-
         tabDone.setBackgroundResource(
-            if (selectedTab == "Selesai") {
-                R.drawable.bg_tab_selected
-            } else {
-                R.drawable.bg_tab_unselected
-            }
+            if (selectedTab == "Selesai") R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
         )
 
-        tabAll.setTextColor(getColor(
-            if (selectedTab == "All") R.color.white
-            else R.color.text_secondary
-        ))
-
-        tabActive.setTextColor(getColor(
-            if (selectedTab == "Aktif") R.color.white
-            else R.color.text_secondary
-        ))
-
-        tabDone.setTextColor(getColor(
-            if (selectedTab == "Selesai") R.color.white
-            else R.color.text_secondary
-        ))
+        tabAll.setTextColor(getColor(if (selectedTab == "All") R.color.white else R.color.text_secondary))
+        tabActive.setTextColor(getColor(if (selectedTab == "Aktif") R.color.white else R.color.text_secondary))
+        tabDone.setTextColor(getColor(if (selectedTab == "Selesai") R.color.white else R.color.text_secondary))
     }
 
     private fun showOrders() {
-
         val filteredOrders = when (selectedTab) {
-            "Aktif" -> allOrders.filter {
-                it.status.equals("Aktif", ignoreCase = true)
-            }
-
-            "Selesai" -> allOrders.filter {
-                it.status.equals("Selesai", ignoreCase = true)
-            }
-
+            "Aktif" -> allOrders.filter { it.status.equals("Aktif", ignoreCase = true) }
+            "Selesai" -> allOrders.filter { it.status.equals("Selesai", ignoreCase = true) }
             else -> allOrders
         }
 
@@ -164,38 +130,87 @@ class MyOrdersActivity : AppCompatActivity() {
         adapter = OrderAdapter(filteredOrders) { order ->
             showOrderDetail(order)
         }
-
         rvOrders.adapter = adapter
     }
 
     private fun showOrderDetail(order: Order) {
+        val formatRupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"))
 
-        val formatRupiah = NumberFormat.getCurrencyInstance(
-            Locale("id", "ID")
-        )
+        val infoPemesan = if (order.namaPemesan.isNotEmpty()) "\nNama Pemesan: ${order.namaPemesan}" else ""
+        val infoRating = if (order.rating > 0f) {
+            "\nRating Anda: ★ ${order.rating} / 5.0\nUlasan: \"${order.ulasan}\""
+        } else {
+            ""
+        }
 
         val detail = """
             Nama Wisata: ${order.wisataNama}
-
             Lokasi: ${order.wisataLokasi}
-
-            Kode Booking: ${order.bookingCode}
-
+            Kode Booking: ${order.bookingCode}$infoPemesan
             Tanggal Kunjungan: ${order.tanggalKunjungan}
-
             Jumlah Tiket: ${order.jumlahTiket}
-
             Metode Pembayaran: ${order.metodeBayar}
-
             Total Pembayaran: ${formatRupiah.format(order.totalBayar)}
-
-            Status: ${order.status}
+            Status: ${order.status}$infoRating
         """.trimIndent()
 
-        AlertDialog.Builder(this)
+        val builder = AlertDialog.Builder(this)
             .setTitle("Detail Pesanan")
             .setMessage(detail)
-            .setPositiveButton("Tutup", null)
+            .setNegativeButton("Tutup", null)
+
+        // Jika belum diberi rating, tampilkan tombol "Beri Rating"
+        if (order.rating <= 0f) {
+            builder.setPositiveButton("Beri Rating") { _, _ ->
+                showRatingDialog(order)
+            }
+        }
+
+        builder.show()
+    }
+
+    private fun showRatingDialog(order: Order) {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 32, 48, 16)
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+
+        val ratingBar = RatingBar(this).apply {
+            numStars = 5
+            stepSize = 1.0f
+            rating = 5.0f
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        val etUlasan = EditText(this).apply {
+            hint = "Tulis pengalaman wisatamu (opsional)..."
+            minLines = 2
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = 24
+            }
+        }
+
+        container.addView(ratingBar)
+        container.addView(etUlasan)
+
+        AlertDialog.Builder(this)
+            .setTitle("Beri Rating - ${order.wisataNama}")
+            .setView(container)
+            .setPositiveButton("Kirim Rating") { _, _ ->
+                val nilaiRating = ratingBar.rating
+                val teksUlasan = etUlasan.text.toString().trim().ifEmpty { "Pengalaman wisata menyenangkan!" }
+                orderDao.submitRating(order.bookingCode, nilaiRating, teksUlasan)
+                Toast.makeText(this, "Terima kasih atas rating ★ $nilaiRating!", Toast.LENGTH_SHORT).show()
+                loadOrders()
+            }
+            .setNegativeButton("Batal", null)
             .show()
     }
 }

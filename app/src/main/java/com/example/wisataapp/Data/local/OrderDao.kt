@@ -2,6 +2,7 @@ package com.example.wisataapp.Data.local
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import com.example.wisataapp.Model.Order
 
 class OrderDao(context: Context) {
@@ -13,6 +14,7 @@ class OrderDao(context: Context) {
         val values = ContentValues().apply {
             put("bookingCode", order.bookingCode)
             put("userEmail", order.userEmail)
+            put("namaPemesan", order.namaPemesan)
             put("wisataId", order.wisataId)
             put("wisataNama", order.wisataNama)
             put("wisataLokasi", order.wisataLokasi)
@@ -37,27 +39,45 @@ class OrderDao(context: Context) {
         )
         if (cursor.moveToFirst()) {
             do {
-                list.add(
-                    Order(
-                        bookingCode = cursor.getString(cursor.getColumnIndexOrThrow("bookingCode")),
-                        userEmail = cursor.getString(cursor.getColumnIndexOrThrow("userEmail")),
-                        wisataId = cursor.getInt(cursor.getColumnIndexOrThrow("wisataId")),
-                        wisataNama = cursor.getString(cursor.getColumnIndexOrThrow("wisataNama")),
-                        wisataLokasi = cursor.getString(cursor.getColumnIndexOrThrow("wisataLokasi")),
-                        gambarResId = cursor.getInt(cursor.getColumnIndexOrThrow("gambarResId")),
-                        tanggalKunjungan = cursor.getString(cursor.getColumnIndexOrThrow("tanggalKunjungan")),
-                        jumlahTiket = cursor.getInt(cursor.getColumnIndexOrThrow("jumlahTiket")),
-                        totalBayar = cursor.getLong(cursor.getColumnIndexOrThrow("totalBayar")),
-                        metodeBayar = cursor.getString(cursor.getColumnIndexOrThrow("metodeBayar")),
-                        status = cursor.getString(cursor.getColumnIndexOrThrow("status")),
-                        rating = cursor.getFloat(cursor.getColumnIndexOrThrow("rating")),
-                        ulasan = cursor.getString(cursor.getColumnIndexOrThrow("ulasan"))
-                    )
-                )
+                list.add(cursorToOrder(cursor))
             } while (cursor.moveToNext())
         }
         cursor.close()
         return list.reversed()
+    }
+
+    fun getAllOrders(): List<Order> {
+        val list = mutableListOf<Order>()
+        val db = dbHelper.readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM ${AppDatabase.TABLE_ORDERS}", null)
+        if (cursor.moveToFirst()) {
+            do {
+                list.add(cursorToOrder(cursor))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return list.reversed()
+    }
+
+    private fun cursorToOrder(cursor: Cursor): Order {
+        val namaIndex = cursor.getColumnIndex("namaPemesan")
+        val namaPemesan = if (namaIndex != -1) cursor.getString(namaIndex) ?: "" else ""
+        return Order(
+            bookingCode = cursor.getString(cursor.getColumnIndexOrThrow("bookingCode")),
+            userEmail = cursor.getString(cursor.getColumnIndexOrThrow("userEmail")),
+            namaPemesan = namaPemesan,
+            wisataId = cursor.getInt(cursor.getColumnIndexOrThrow("wisataId")),
+            wisataNama = cursor.getString(cursor.getColumnIndexOrThrow("wisataNama")),
+            wisataLokasi = cursor.getString(cursor.getColumnIndexOrThrow("wisataLokasi")),
+            gambarResId = cursor.getInt(cursor.getColumnIndexOrThrow("gambarResId")),
+            tanggalKunjungan = cursor.getString(cursor.getColumnIndexOrThrow("tanggalKunjungan")),
+            jumlahTiket = cursor.getInt(cursor.getColumnIndexOrThrow("jumlahTiket")),
+            totalBayar = cursor.getLong(cursor.getColumnIndexOrThrow("totalBayar")),
+            metodeBayar = cursor.getString(cursor.getColumnIndexOrThrow("metodeBayar")),
+            status = cursor.getString(cursor.getColumnIndexOrThrow("status")),
+            rating = cursor.getFloat(cursor.getColumnIndexOrThrow("rating")),
+            ulasan = cursor.getString(cursor.getColumnIndexOrThrow("ulasan"))
+        )
     }
 
     fun updateOrderStatus(bookingCode: String, newStatus: String): Int {

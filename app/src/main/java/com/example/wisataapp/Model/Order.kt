@@ -3,6 +3,7 @@ package com.example.wisataapp.Model
 data class Order(
     val bookingCode: String,
     val userEmail: String,
+    val namaPemesan: String = "",
     val wisataId: Int,
     val wisataNama: String,
     val wisataLokasi: String,

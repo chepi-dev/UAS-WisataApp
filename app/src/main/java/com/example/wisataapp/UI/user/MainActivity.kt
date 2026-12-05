@@ -1,12 +1,22 @@
 package com.example.wisataapp.UI.user
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Geocoder
+import android.location.Location
+import android.location.LocationManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,8 +26,8 @@ import com.example.wisataapp.Data.SessionManager
 import com.example.wisataapp.Data.local.WisataDao
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.R
-import com.example.wisataapp.UI.auth.LoginActivity
 import com.example.wisataapp.databinding.ActivityMainBinding
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,6 +41,20 @@ class MainActivity : AppCompatActivity() {
     private var allWisata: List<Wisata> = emptyList()
     private var selectedCategory = "All"
     private var currentQuery = ""
+    private var detectedCity = "Belum terdeteksi"
+    private var detectedCoordinates = "-"
+
+    private val locationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        val granted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+                permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        if (granted) {
+            detectUserLocation()
+        } else {
+            detectedCity = "Izin lokasi ditolak"
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,13 +67,23 @@ class MainActivity : AppCompatActivity() {
         wisataDao = WisataDao(this)
         sessionManager = SessionManager(this)
 
+        val emailAktif = sessionManager.getUserEmail()
+        if (!sessionManager.isLoggedIn() || emailAktif.isEmpty() || emailAktif == "tamu@jelantara.id") {
+            Toast.makeText(this, "Silakan login terlebih dahulu untuk memesan tiket", Toast.LENGTH_SHORT).show()
+            val intentLogin = Intent(this, com.example.wisataapp.UI.auth.LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intentLogin)
+            finish()
+            return
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        // Ambil data dinamis pertama kali dari SQLite
         allWisata = wisataDao.getAllWisata()
 
         setupPopularDestinations()
@@ -57,6 +91,7 @@ class MainActivity : AppCompatActivity() {
         setupSearchAndFilter()
         setupBottomNavigation()
         setupNotification()
+        checkLocationPermissionAndDetect()
 
         binding.chipGroupCategory.check(R.id.chip_all)
         filterData()
@@ -64,9 +99,74 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Muat ulang data dari SQLite jika ada perubahan dari Admin
         allWisata = wisataDao.getAllWisata()
         filterData()
+    }
+
+    private fun checkLocationPermissionAndDetect() {
+        val fineGranted = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarseGranted = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (fineGranted || coarseGranted) {
+            detectUserLocation()
+        } else {
+            locationPermissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun detectUserLocation() {
+        try {
+            val locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+            val providers = locationManager.getProviders(true)
+            var bestLocation: Location? = null
+
+            for (provider in providers) {
+                val loc = locationManager.getLastKnownLocation(provider) ?: continue
+                if (bestLocation == null || loc.accuracy < bestLocation.accuracy) {
+                    bestLocation = loc
+                }
+            }
+
+            if (bestLocation != null) {
+                val lat = String.format(Locale.US, "%.4f", bestLocation.latitude)
+                val lon = String.format(Locale.US, "%.4f", bestLocation.longitude)
+                detectedCoordinates = "$lat, $lon"
+
+                val geocoder = Geocoder(this, Locale.forLanguageTag("id-ID"))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    geocoder.getFromLocation(bestLocation.latitude, bestLocation.longitude, 1) { addresses ->
+                        val city = addresses.firstOrNull()?.subAdminArea
+                            ?: addresses.firstOrNull()?.locality
+                            ?: "Lokasi GPS Aktif"
+                        runOnUiThread {
+                            detectedCity = city
+                            Toast.makeText(this, "Lokasi terdeteksi: $detectedCity", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                } else {
+                    @Suppress("DEPRECATION")
+                    val addresses = geocoder.getFromLocation(bestLocation.latitude, bestLocation.longitude, 1)
+                    detectedCity = addresses?.firstOrNull()?.subAdminArea
+                        ?: addresses?.firstOrNull()?.locality
+                                ?: "Lokasi GPS Aktif"
+                    Toast.makeText(this, "Lokasi terdeteksi: $detectedCity", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                detectedCity = "GPS aktif (menunggu sinyal)"
+            }
+        } catch (e: Exception) {
+            detectedCity = "Tidak dapat mendeteksi lokasi"
+        }
     }
 
     private fun openDetail(wisata: Wisata) {
@@ -144,7 +244,23 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupNotification() {
         binding.btnNotification.setOnClickListener {
-            Toast.makeText(this, "Belum ada notifikasi", Toast.LENGTH_SHORT).show()
+            detectUserLocation()
+            AlertDialog.Builder(this)
+                .setTitle("Deteksi Lokasi & Info")
+                .setMessage("Lokasi Anda Saat Ini:\n$detectedCity\nKoordinat: $detectedCoordinates")
+                .setPositiveButton("Cari Wisata di Sekitar") { _, _ ->
+                    val keywordKota = detectedCity
+                        .replace("Kota ", "", ignoreCase = true)
+                        .replace("Kabupaten ", "", ignoreCase = true)
+                        .trim()
+                    if (keywordKota.isNotEmpty() && !detectedCity.contains("Belum") && !detectedCity.contains("ditolak")) {
+                        binding.searchView.setQuery(keywordKota, true)
+                    } else {
+                        Toast.makeText(this, "Aktifkan GPS perangkat untuk mencari wisata terdekat", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton("Tutup", null)
+                .show()
         }
     }
 }

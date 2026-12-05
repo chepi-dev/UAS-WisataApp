@@ -1,4 +1,3 @@
-
 package com.example.wisataapp.Adapter
 
 import android.view.LayoutInflater
@@ -33,7 +32,6 @@ class OrderAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_order, parent, false)
-
         return OrderViewHolder(view)
     }
 
@@ -43,21 +41,26 @@ class OrderAdapter(
         holder.ivWisata.setImageResource(order.gambarResId)
         holder.tvNama.text = order.wisataNama
         holder.tvLokasi.text = order.wisataLokasi
-        holder.tvKode.text = "Kode: ${order.bookingCode}"
+        holder.tvKode.text = if (order.namaPemesan.isNotEmpty()) {
+            "Kode: ${order.bookingCode} (${order.namaPemesan})"
+        } else {
+            "Kode: ${order.bookingCode}"
+        }
         holder.tvTanggal.text = "Tanggal: ${order.tanggalKunjungan}"
         holder.tvJumlah.text = "${order.jumlahTiket} tiket"
 
-        val formatRupiah = NumberFormat.getCurrencyInstance(
-            Locale("id", "ID")
-        )
+        val formatRupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"))
         holder.tvTotal.text = formatRupiah.format(order.totalBayar)
 
-        holder.tvStatus.text = order.status
-
         if (order.status.equals("Selesai", ignoreCase = true)) {
+            val teksRating = if (order.rating > 0f) "Selesai ★ ${order.rating}" else "Selesai"
+            holder.tvStatus.text = teksRating
             holder.tvStatus.setBackgroundResource(R.drawable.bg_status_done)
+            holder.btnDetail.text = "Lihat Detail"
         } else {
+            holder.tvStatus.text = order.status
             holder.tvStatus.setBackgroundResource(R.drawable.bg_status_active)
+            holder.btnDetail.text = "Detail / Rating"
         }
 
         holder.btnDetail.setOnClickListener {
@@ -65,7 +68,5 @@ class OrderAdapter(
         }
     }
 
-    override fun getItemCount(): Int {
-        return orderList.size
-    }
+    override fun getItemCount(): Int = orderList.size
 }
