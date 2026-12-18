@@ -1,10 +1,14 @@
+
 package com.example.wisataapp.Adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.wisataapp.Helper.WisataImageHelper
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.databinding.ItemWisataHorizontalBinding
+import java.text.NumberFormat
+import java.util.Locale
 
 class WisataHorizontalAdapter(
     private val listWisata: List<Wisata>,
@@ -38,15 +42,41 @@ class WisataHorizontalAdapter(
 
         with(holder.binding) {
 
-            ivRecommendation.setImageResource(wisata.gambarResId)
+            WisataImageHelper.tampilkanGambar(
+                ivRecommendation,
+                wisata
+            )
+
             tvRecommendationName.text = wisata.nama
             tvRecommendationLocation.text = wisata.lokasi
-            tvRecommendationPrice.text = wisata.hargaTiket
+
+            tvRecommendationPrice.text = formatHarga(wisata.hargaTiket)
 
             root.setOnClickListener {
                 onItemClick(wisata)
             }
         }
+    }
+
+    // Mengubah harga menjadi format Rupiah
+    private fun formatHarga(harga: Any?): String {
+
+        val angkaHarga = when (harga) {
+            is Number -> harga.toLong()
+            else -> harga.toString()
+                .filter { it.isDigit() }
+                .toLongOrNull()
+        }
+
+        if (angkaHarga == null) {
+            return "Harga belum tersedia"
+        }
+
+        val formatRupiah = NumberFormat.getNumberInstance(
+            Locale("id", "ID")
+        )
+
+        return "Rp ${formatRupiah.format(angkaHarga)}"
     }
 
     override fun getItemCount(): Int {

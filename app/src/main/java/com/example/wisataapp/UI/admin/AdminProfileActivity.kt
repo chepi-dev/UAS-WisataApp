@@ -3,6 +3,7 @@ package com.example.wisataapp.UI.admin
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -20,7 +21,7 @@ class AdminProfileActivity : AppCompatActivity() {
 
         sessionManager = SessionManager(this)
 
-        // Mengambil nama dan email dari sesi admin
+        // Mengambil nama dan email admin
         findViewById<TextView>(R.id.tvNamaAdmin).text =
             sessionManager.getUserName()
 
@@ -28,7 +29,7 @@ class AdminProfileActivity : AppCompatActivity() {
             sessionManager.getUserEmail()
 
         // Tombol kembali
-        findViewById<TextView>(R.id.btnKembaliProfilAdmin)
+        findViewById<ImageButton>(R.id.btnKembaliProfilAdmin)
             .setOnClickListener {
                 finish()
             }

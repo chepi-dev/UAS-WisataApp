@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scrollFormWisata"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_surface"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp"
+    android:descendantFocusability="beforeDescendants">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,7 +19,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingTop="20dp">
 
             <ImageButton
                 android:id="@+id/btnKembaliForm"
@@ -228,8 +233,9 @@
             android:layout_height="52dp"
             android:layout_marginTop="6dp"
             android:background="@drawable/bg_payment_option"
-            android:hint="Contoh: -8.0584, 114.2425"
-            android:inputType="text"
+            android:hint="Pilih titik lokasi melalui peta"
+            android:focusable="false"
+            android:clickable="true"
             android:paddingHorizontal="14dp"
             android:textColor="@color/text_primary"
             android:textColorHint="@color/text_secondary"
@@ -268,6 +274,11 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textStyle="bold" />
+
+        <!-- Ruang tambahan agar form tetap bisa digulir saat keyboard terbuka -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="280dp" />
 
     </LinearLayout>
 </ScrollView>

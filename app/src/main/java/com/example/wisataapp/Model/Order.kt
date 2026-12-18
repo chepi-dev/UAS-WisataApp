@@ -12,7 +12,8 @@ data class Order(
     val jumlahTiket: Int,
     val totalBayar: Long,
     val metodeBayar: String,
-    val status: String = "Aktif", // "Aktif" atau "Selesai"
+    val status: String = "Aktif",
     val rating: Float = 0f,
-    val ulasan: String = ""
+    val ulasan: String = "",
+    val gambarPath: String? = null
 )

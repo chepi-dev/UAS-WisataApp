@@ -64,10 +64,10 @@
 
                 <ImageButton
                     android:id="@+id/btn_notification"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/notification"
+                    android:src="@drawable/lokasii"
                     android:scaleType="centerInside"
                     android:padding="9dp"
                     android:contentDescription="Notifikasi" />
@@ -175,7 +175,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="All"
+                        android:text="Semua"
                         app:chipBackgroundColor="@color/emerald_container" />
 
                     <com.google.android.material.chip.Chip
@@ -183,7 +183,7 @@
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nature"
+                        android:text="Alam"
                         app:chipBackgroundColor="@color/emerald_container" />
 
                     <com.google.android.material.chip.Chip
@@ -191,7 +191,7 @@
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Culture"
+                        android:text="Budaya"
                         app:chipBackgroundColor="@color/emerald_container" />
 
                     <com.google.android.material.chip.Chip
@@ -199,7 +199,7 @@
                         style="@style/Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Adventure"
+                        android:text="Petualangan"
                         app:chipBackgroundColor="@color/emerald_container" />
 
                 </com.google.android.material.chip.ChipGroup>
@@ -299,8 +299,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:src="@android:drawable/ic_menu_view"
-                android:tint="@color/emerald_primary"
+                android:src="@drawable/home"
                 android:contentDescription="Beranda" />
 
             <TextView
@@ -329,8 +328,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:src="@android:drawable/btn_star_big_off"
-                android:tint="@color/text_secondary"
+                android:src="@drawable/favorite"
                 android:contentDescription="Favorit" />
 
             <TextView
@@ -358,8 +356,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:src="@android:drawable/ic_menu_agenda"
-                android:tint="@color/text_secondary"
+                android:src="@drawable/pesanan_nav"
                 android:contentDescription="Pesanan" />
 
             <TextView
@@ -387,8 +384,7 @@
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:src="@android:drawable/ic_menu_myplaces"
-                android:tint="@color/text_secondary"
+                android:src="@drawable/profil"
                 android:contentDescription="Profil" />
 
             <TextView

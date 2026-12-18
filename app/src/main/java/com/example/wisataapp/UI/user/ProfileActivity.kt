@@ -23,6 +23,7 @@ class ProfileActivity : AppCompatActivity() {
 
         val tvName = findViewById<TextView>(R.id.tvProfileName)
         val tvEmail = findViewById<TextView>(R.id.tvProfileEmail)
+        val tvStatus = findViewById<TextView>(R.id.tvProfileStatus)
 
         val btnBack = findViewById<ImageView>(R.id.btnProfileBack)
         val btnOrders = findViewById<TextView>(R.id.menuProfileOrders)
@@ -30,8 +31,16 @@ class ProfileActivity : AppCompatActivity() {
         val btnAbout = findViewById<TextView>(R.id.menuProfileAbout)
         val btnLogout = findViewById<TextView>(R.id.menuProfileLogout)
 
+        // Menampilkan nama dan email pengguna
         tvName.text = sessionManager.getUserName()
         tvEmail.text = sessionManager.getUserEmail()
+
+        // Menampilkan status sesuai jenis pengguna
+        if (sessionManager.isGuest()) {
+            tvStatus.text = "Pengguna Tamu"
+        } else {
+            tvStatus.text = "Member Jelantara"
+        }
 
         btnBack.setOnClickListener {
             finish()

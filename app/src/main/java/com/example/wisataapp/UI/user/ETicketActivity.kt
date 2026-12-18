@@ -1,13 +1,14 @@
-
 package com.example.wisataapp.UI.user
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wisataapp.R
+import java.io.File
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -41,8 +42,10 @@ class ETicketActivity : AppCompatActivity() {
 
         btnDone.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
+
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
                     Intent.FLAG_ACTIVITY_SINGLE_TOP
+
             startActivity(intent)
             finish()
         }
@@ -50,10 +53,13 @@ class ETicketActivity : AppCompatActivity() {
 
     private fun tampilkanDataTiket() {
         val kodeBooking = intent.getStringExtra("EXTRA_KODE_BOOKING") ?: "-"
-        val namaPemesan = intent.getStringExtra("EXTRA_NAMA_PEMESAN") ?: "Pengunjung"
+        val namaPemesan = intent.getStringExtra("EXTRA_NAMA_PEMESAN")
+            ?: "Pengunjung"
+
         val namaWisata = intent.getStringExtra("EXTRA_NAMA_WISATA") ?: "-"
         val lokasi = intent.getStringExtra("EXTRA_LOKASI") ?: "-"
         val gambar = intent.getIntExtra("EXTRA_GAMBAR", 0)
+        val gambarPath = intent.getStringExtra("EXTRA_GAMBAR_PATH")
         val tanggal = intent.getStringExtra("EXTRA_TANGGAL") ?: "-"
         val jumlah = intent.getIntExtra("EXTRA_JUMLAH", 1)
         val total = intent.getLongExtra("EXTRA_TOTAL", 0L)
@@ -66,10 +72,16 @@ class ETicketActivity : AppCompatActivity() {
         tvJumlah.text = "$namaPemesan • $jumlah Tiket"
         tvMetode.text = metode
 
-        val format = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
+        val format = NumberFormat.getNumberInstance(
+            Locale.forLanguageTag("id-ID")
+        )
+
         tvTotal.text = "Rp ${format.format(total)}"
 
-        if (gambar != 0) {
+        // Tampilkan foto galeri jika tersedia
+        if (!gambarPath.isNullOrEmpty() && File(gambarPath).exists()) {
+            ivWisata.setImageURI(Uri.fromFile(File(gambarPath)))
+        } else if (gambar != 0) {
             ivWisata.setImageResource(gambar)
         }
     }

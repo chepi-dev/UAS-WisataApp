@@ -27,7 +27,6 @@ class OnboardingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_onboarding)
 
-        // Menghubungkan komponen XML
         viewFlipper = findViewById(R.id.viewFlipper)
         btnNext = findViewById(R.id.btnNext)
         btnSkip = findViewById(R.id.btnSkip)
@@ -36,12 +35,10 @@ class OnboardingActivity : AppCompatActivity() {
         indicator2 = findViewById(R.id.indicator2)
         indicator3 = findViewById(R.id.indicator3)
 
-        // Tombol Selanjutnya
         btnNext.setOnClickListener {
             if (halamanSekarang < 2) {
                 halamanSekarang++
 
-                // Animasi perpindahan slide
                 viewFlipper.inAnimation = AnimationUtils.loadAnimation(
                     this,
                     android.R.anim.slide_in_left
@@ -53,7 +50,6 @@ class OnboardingActivity : AppCompatActivity() {
                 )
 
                 viewFlipper.showNext()
-
                 perbaruiIndikator()
 
             } else {
@@ -61,7 +57,6 @@ class OnboardingActivity : AppCompatActivity() {
             }
         }
 
-        // Tombol Lewati
         btnSkip.setOnClickListener {
             bukaLogin()
         }
@@ -71,20 +66,10 @@ class OnboardingActivity : AppCompatActivity() {
 
     private fun perbaruiIndikator() {
 
-        // Semua indikator kembali ke bentuk titik
-        indicator1.setBackgroundResource(
-            R.drawable.bg_onboarding_indicator
-        )
+        indicator1.setBackgroundResource(R.drawable.bg_onboarding_indicator)
+        indicator2.setBackgroundResource(R.drawable.bg_onboarding_indicator)
+        indicator3.setBackgroundResource(R.drawable.bg_onboarding_indicator)
 
-        indicator2.setBackgroundResource(
-            R.drawable.bg_onboarding_indicator
-        )
-
-        indicator3.setBackgroundResource(
-            R.drawable.bg_onboarding_indicator
-        )
-
-        // Indikator halaman aktif menjadi memanjang
         when (halamanSekarang) {
             0 -> indicator1.setBackgroundResource(
                 R.drawable.bg_onboarding_indicator_active
@@ -99,7 +84,6 @@ class OnboardingActivity : AppCompatActivity() {
             )
         }
 
-        // Mengubah tulisan tombol pada slide terakhir
         if (halamanSekarang == 2) {
             btnNext.text = "Mulai Jelajah  ➜"
         } else {
@@ -109,7 +93,6 @@ class OnboardingActivity : AppCompatActivity() {
 
     private fun bukaLogin() {
 
-        // Menyimpan status onboarding selesai
         val preferences = getSharedPreferences(
             "wisata_preferences",
             MODE_PRIVATE
@@ -119,7 +102,6 @@ class OnboardingActivity : AppCompatActivity() {
             .putBoolean("onboarding_completed", true)
             .apply()
 
-        // Membuka halaman Login
         val intent = Intent(this, LoginActivity::class.java)
         startActivity(intent)
 

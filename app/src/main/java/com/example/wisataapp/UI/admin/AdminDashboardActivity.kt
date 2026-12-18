@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wisataapp.Data.local.AppDatabase
 import com.example.wisataapp.R
@@ -25,65 +24,39 @@ class AdminDashboardActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_admin_dashboard)
 
-        // Menghubungkan komponen XML
         tvJumlahWisata = findViewById(R.id.tvJumlahWisata)
         tvJumlahPesanan = findViewById(R.id.tvJumlahPesanan)
         tvJumlahPengguna = findViewById(R.id.tvJumlahPengguna)
         layoutAktivitas = findViewById(R.id.layoutAktivitasTerbaru)
 
-        // Menampilkan data dashboard
         tampilkanRingkasan()
         tampilkanAktivitasTerbaru()
 
-        // Navigasi Kelola Wisata
+        // Navigasi Cepat: Kelola Wisata
         findViewById<LinearLayout>(R.id.btnKelolaWisata)
             .setOnClickListener {
                 bukaHalamanWisata()
             }
 
-        findViewById<LinearLayout>(R.id.navKelolaWisataAdmin)
-            .setOnClickListener {
-                bukaHalamanWisata()
-            }
-
-        // Navigasi Kelola Pesanan
+        // Navigasi Cepat: Kelola Pesanan
         findViewById<LinearLayout>(R.id.btnKelolaPesanan)
             .setOnClickListener {
                 bukaHalamanPesanan()
             }
 
-        findViewById<LinearLayout>(R.id.navPesananAdmin)
+        // Bottom Navigation: Data Pengguna
+        findViewById<LinearLayout>(R.id.navDataPenggunaAdmin)
             .setOnClickListener {
-                bukaHalamanPesanan()
+                bukaHalamanPengguna()
             }
 
-        // Navigasi Data Pengguna
-        findViewById<LinearLayout>(R.id.btnDataPengguna)
+        // Bottom Navigation: Profil Admin
+        findViewById<LinearLayout>(R.id.navProfilAdmin)
             .setOnClickListener {
-                startActivity(
-                    Intent(this, AdminUsersActivity::class.java)
-                )
+                bukaProfilAdmin()
             }
 
-        // Tombol notifikasi
-        findViewById<TextView>(R.id.btnNotifikasiAdmin)
-            .setOnClickListener {
-                Toast.makeText(
-                    this,
-                    "Belum ada notifikasi baru",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-
-        // Navigasi Profil Admin
-        findViewById<TextView>(R.id.btnProfilAdmin)
-            .setOnClickListener {
-                startActivity(
-                    Intent(this, AdminProfileActivity::class.java)
-                )
-            }
-
-        // Melihat semua aktivitas pesanan
+        // Lihat semua aktivitas
         findViewById<TextView>(R.id.btnLihatSemuaAktivitas)
             .setOnClickListener {
                 bukaHalamanPesanan()
@@ -93,7 +66,6 @@ class AdminDashboardActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        // Memperbarui data ketika kembali ke dashboard
         if (::tvJumlahWisata.isInitialized) {
             tampilkanRingkasan()
             tampilkanAktivitasTerbaru()
@@ -111,6 +83,20 @@ class AdminDashboardActivity : AppCompatActivity() {
     private fun bukaHalamanPesanan() {
         startActivity(
             Intent(this, AdminOrdersActivity::class.java)
+        )
+    }
+
+    // Membuka halaman Data Pengguna
+    private fun bukaHalamanPengguna() {
+        startActivity(
+            Intent(this, AdminUsersActivity::class.java)
+        )
+    }
+
+    // Membuka halaman Profil Admin
+    private fun bukaProfilAdmin() {
+        startActivity(
+            Intent(this, AdminProfileActivity::class.java)
         )
     }
 
@@ -243,7 +229,6 @@ class AdminDashboardActivity : AppCompatActivity() {
             dp(12)
         )
 
-        // Background kartu
         val background = GradientDrawable()
         background.setColor(Color.WHITE)
         background.cornerRadius = dp(16).toFloat()
@@ -322,7 +307,6 @@ class AdminDashboardActivity : AppCompatActivity() {
 
         kartu.addView(tvStatus)
 
-        // Jarak antar kartu
         val parameter = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT

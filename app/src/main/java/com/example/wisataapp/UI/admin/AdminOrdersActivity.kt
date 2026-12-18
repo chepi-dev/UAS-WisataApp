@@ -4,6 +4,7 @@ package com.example.wisataapp.UI.admin
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -18,6 +19,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wisataapp.Data.local.AppDatabase
 import com.example.wisataapp.R
+import java.io.File
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -28,6 +30,7 @@ data class AdminOrder(
     val namaWisata: String,
     val lokasi: String,
     val gambar: Int,
+    val gambarPath: String?,
     val tanggal: String,
     val jumlahTiket: Int,
     val total: Long,
@@ -107,6 +110,7 @@ class AdminOrdersActivity : AppCompatActivity() {
                 o.wisataNama,
                 o.wisataLokasi,
                 o.gambarResId,
+                o.gambarPath,
                 o.tanggalKunjungan,
                 o.jumlahTiket,
                 o.totalBayar,
@@ -129,11 +133,12 @@ class AdminOrdersActivity : AppCompatActivity() {
                         namaWisata = cursor.getString(3),
                         lokasi = cursor.getString(4),
                         gambar = cursor.getInt(5),
-                        tanggal = cursor.getString(6),
-                        jumlahTiket = cursor.getInt(7),
-                        total = cursor.getLong(8),
-                        metode = cursor.getString(9),
-                        status = cursor.getString(10)
+                        gambarPath = cursor.getString(6),
+                        tanggal = cursor.getString(7),
+                        jumlahTiket = cursor.getInt(8),
+                        total = cursor.getLong(9),
+                        metode = cursor.getString(10),
+                        status = cursor.getString(11)
                     )
                 )
             } while (cursor.moveToNext())
@@ -254,9 +259,9 @@ class AdminOrdersActivity : AppCompatActivity() {
             else
                 Color.rgb(238, 240, 238)
         )
+
         status.background = bgStatus
         barisKode.addView(status)
-
         kartu.addView(barisKode)
 
         val barisWisata = LinearLayout(this)
@@ -268,12 +273,18 @@ class AdminOrdersActivity : AppCompatActivity() {
         gambar.layoutParams = LinearLayout.LayoutParams(dp(75), dp(75))
         gambar.scaleType = ImageView.ScaleType.CENTER_CROP
 
-        if (pesanan.gambar != 0) {
+        val path = pesanan.gambarPath
+
+        if (!path.isNullOrEmpty() && File(path).exists()) {
+            gambar.setImageURI(Uri.fromFile(File(path)))
+        } else if (pesanan.gambar != 0) {
             try {
                 gambar.setImageResource(pesanan.gambar)
             } catch (e: Exception) {
                 gambar.setImageResource(R.drawable.kawah_ijen)
             }
+        } else {
+            gambar.setImageResource(R.drawable.kawah_ijen)
         }
 
         barisWisata.addView(gambar)
@@ -311,6 +322,7 @@ class AdminOrdersActivity : AppCompatActivity() {
 
         val garis = android.view.View(this)
         garis.setBackgroundColor(Color.rgb(235, 235, 235))
+
         kartu.addView(
             garis,
             LinearLayout.LayoutParams(-1, dp(1))

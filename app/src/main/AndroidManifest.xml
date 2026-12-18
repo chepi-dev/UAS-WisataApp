@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -34,6 +35,14 @@
 
         <activity
             android:name=".UI.auth.RegistrationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.auth.ForgotPasswordActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.auth.ResetPasswordActivity"
             android:exported="false" />
 
         <!-- Modul User -->
@@ -85,7 +94,8 @@
 
         <activity
             android:name=".UI.admin.FormWisataActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
 
         <activity
             android:name=".UI.admin.AdminOrdersActivity"
@@ -101,6 +111,10 @@
 
         <activity
             android:name=".UI.admin.AdminProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UI.admin.MapPickerActivity"
             android:exported="false" />
 
 

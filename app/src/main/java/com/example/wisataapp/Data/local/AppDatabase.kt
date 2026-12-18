@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.Data.local
 
 import android.content.ContentValues
@@ -16,7 +17,7 @@ class AppDatabase(context: Context) :
 
     companion object {
         private const val DATABASE_NAME = "jelantara.db"
-        private const val DATABASE_VERSION = 2
+        private const val DATABASE_VERSION = 5
 
         const val TABLE_WISATA = "wisata"
         const val TABLE_USERS = "users"
@@ -35,7 +36,7 @@ class AppDatabase(context: Context) :
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        // 1. Tabel Destinasi Wisata
+
         db.execSQL("""
             CREATE TABLE $TABLE_WISATA (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,11 +49,12 @@ class AppDatabase(context: Context) :
                 jumlahUlasan TEXT NOT NULL,
                 deskripsi TEXT NOT NULL,
                 koordinatMaps TEXT NOT NULL,
-                gambarResId INTEGER NOT NULL
+                gambarResId INTEGER NOT NULL,
+                gambarPath TEXT DEFAULT '',
+                gambarPaths TEXT DEFAULT ''
             )
         """.trimIndent())
 
-        // 2. Tabel Pengguna
         db.execSQL("""
             CREATE TABLE $TABLE_USERS (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -63,7 +65,6 @@ class AppDatabase(context: Context) :
             )
         """.trimIndent())
 
-        // 3. Tabel Pesanan Tiket dan Rating
         db.execSQL("""
             CREATE TABLE $TABLE_ORDERS (
                 bookingCode TEXT PRIMARY KEY,
@@ -73,6 +74,7 @@ class AppDatabase(context: Context) :
                 wisataNama TEXT NOT NULL,
                 wisataLokasi TEXT NOT NULL,
                 gambarResId INTEGER NOT NULL,
+                gambarPath TEXT DEFAULT '',
                 tanggalKunjungan TEXT NOT NULL,
                 jumlahTiket INTEGER NOT NULL,
                 totalBayar INTEGER NOT NULL,
@@ -86,37 +88,79 @@ class AppDatabase(context: Context) :
         seedInitialData(db)
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_WISATA")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_USERS")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_ORDERS")
-        onCreate(db)
+    override fun onUpgrade(
+        db: SQLiteDatabase,
+        oldVersion: Int,
+        newVersion: Int
+    ) {
+
+        if (oldVersion < 2) {
+            db.execSQL(
+                "ALTER TABLE $TABLE_ORDERS ADD COLUMN namaPemesan TEXT DEFAULT ''"
+            )
+        }
+
+        if (oldVersion < 3) {
+            db.execSQL(
+                "ALTER TABLE $TABLE_WISATA ADD COLUMN gambarPath TEXT DEFAULT ''"
+            )
+        }
+
+        if (oldVersion < 4) {
+            db.execSQL(
+                "ALTER TABLE $TABLE_ORDERS ADD COLUMN gambarPath TEXT DEFAULT ''"
+            )
+        }
+
+        if (oldVersion < 5) {
+            db.execSQL(
+                "ALTER TABLE $TABLE_WISATA ADD COLUMN gambarPaths TEXT DEFAULT ''"
+            )
+        }
     }
 
     override fun onOpen(db: SQLiteDatabase) {
         super.onOpen(db)
+
         if (db.isReadOnly) return
 
         val daftarWisata = DataDummy.getListWisata()
+
         for (item in daftarWisata) {
+
             val values = ContentValues().apply {
                 put("gambarResId", item.gambarResId)
             }
-            db.update(TABLE_WISATA, values, "nama = ?", arrayOf(item.nama))
-            db.update(TABLE_ORDERS, values, "wisataNama = ?", arrayOf(item.nama))
+
+            db.update(
+                TABLE_WISATA,
+                values,
+                "nama = ?",
+                arrayOf(item.nama)
+            )
+
+            db.update(
+                TABLE_ORDERS,
+                values,
+                "wisataNama = ?",
+                arrayOf(item.nama)
+            )
         }
     }
 
     private fun seedInitialData(db: SQLiteDatabase) {
+
         val adminValues = ContentValues().apply {
             put("nama", "Admin Jelantara")
             put("email", "admin@jelantara.id")
             put("password", "admin123")
             put("role", "admin")
         }
+
         db.insert(TABLE_USERS, null, adminValues)
 
         for (item in DataDummy.getListWisata()) {
+
             val values = ContentValues().apply {
                 put("nama", item.nama)
                 put("lokasi", item.lokasi)
@@ -128,7 +172,10 @@ class AppDatabase(context: Context) :
                 put("deskripsi", item.deskripsi)
                 put("koordinatMaps", item.koordinatMaps)
                 put("gambarResId", item.gambarResId)
+                put("gambarPath", "")
+                put("gambarPaths", "")
             }
+
             db.insert(TABLE_WISATA, null, values)
         }
     }

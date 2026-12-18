@@ -19,7 +19,8 @@
         <!-- Header -->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp">
+            android:layout_height="48dp"
+            android:paddingTop="20dp">
 
             <LinearLayout
                 android:layout_width="wrap_content"

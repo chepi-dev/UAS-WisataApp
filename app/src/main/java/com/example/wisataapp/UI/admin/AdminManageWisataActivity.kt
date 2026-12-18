@@ -2,6 +2,7 @@
 package com.example.wisataapp.UI.admin
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -11,14 +12,18 @@ import android.text.TextWatcher
 import android.view.Gravity
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.wisataapp.Data.local.WisataDao
+import com.example.wisataapp.Helper.WisataImageHelper
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.R
+import java.io.File
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -27,6 +32,11 @@ class AdminManageWisataActivity : AppCompatActivity() {
     private lateinit var dao: WisataDao
     private lateinit var layoutDaftar: LinearLayout
     private lateinit var etCari: EditText
+
+    private lateinit var btnSemua: Button
+    private lateinit var btnNature: Button
+    private lateinit var btnCulture: Button
+    private lateinit var btnAdventure: Button
 
     private var semuaWisata = listOf<Wisata>()
     private var kategoriDipilih = "Semua"
@@ -41,8 +51,13 @@ class AdminManageWisataActivity : AppCompatActivity() {
         layoutDaftar = findViewById(R.id.layoutDaftarWisataAdmin)
         etCari = findViewById(R.id.etCariWisataAdmin)
 
+        btnSemua = findViewById(R.id.btnSemuaKategori)
+        btnNature = findViewById(R.id.btnNature)
+        btnCulture = findViewById(R.id.btnCulture)
+        btnAdventure = findViewById(R.id.btnAdventure)
+
         // Tombol kembali
-        findViewById<TextView>(R.id.btnKembaliWisataAdmin)
+        findViewById<ImageButton>(R.id.btnKembaliWisataAdmin)
             .setOnClickListener {
                 finish()
             }
@@ -55,20 +70,20 @@ class AdminManageWisataActivity : AppCompatActivity() {
                 )
             }
 
-        // Filter kategori
-        findViewById<Button>(R.id.btnSemuaKategori).setOnClickListener {
+        // Pilihan kategori
+        btnSemua.setOnClickListener {
             pilihKategori("Semua")
         }
 
-        findViewById<Button>(R.id.btnNature).setOnClickListener {
+        btnNature.setOnClickListener {
             pilihKategori("Nature")
         }
 
-        findViewById<Button>(R.id.btnCulture).setOnClickListener {
+        btnCulture.setOnClickListener {
             pilihKategori("Culture")
         }
 
-        findViewById<Button>(R.id.btnAdventure).setOnClickListener {
+        btnAdventure.setOnClickListener {
             pilihKategori("Adventure")
         }
 
@@ -95,24 +110,7 @@ class AdminManageWisataActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        // Navigasi bawah
-        findViewById<LinearLayout>(R.id.navDashboardKelola)
-            .setOnClickListener {
-                finish()
-            }
-
-        findViewById<LinearLayout>(R.id.navWisataKelola)
-            .setOnClickListener {
-                tampilkanWisata()
-            }
-
-        findViewById<LinearLayout>(R.id.navPesananKelola)
-            .setOnClickListener {
-                startActivity(
-                    Intent(this, AdminOrdersActivity::class.java)
-                )
-            }
-
+        updateTampilanKategori()
         muatDataWisata()
     }
 
@@ -124,19 +122,59 @@ class AdminManageWisataActivity : AppCompatActivity() {
         }
     }
 
-    // Mengambil data wisata dari SQLite
     private fun muatDataWisata() {
         semuaWisata = dao.getAllWisata()
         tampilkanWisata()
     }
 
-    // Memilih kategori
+    // Mengganti kategori yang dipilih
     private fun pilihKategori(kategori: String) {
         kategoriDipilih = kategori
+
+        updateTampilanKategori()
         tampilkanWisata()
     }
 
-    // Menampilkan wisata sesuai pencarian dan kategori
+    // Mengatur warna tombol kategori
+    private fun updateTampilanKategori() {
+
+        val warnaAktif = getColor(R.color.emerald_primary)
+        val warnaTidakAktif = getColor(R.color.white)
+
+        val warnaTeksAktif = Color.WHITE
+        val warnaTeksTidakAktif = getColor(R.color.text_primary)
+
+        val daftarTombol = listOf(
+            btnSemua,
+            btnNature,
+            btnCulture,
+            btnAdventure
+        )
+
+        // Semua tombol dibuat tidak aktif
+        for (tombol in daftarTombol) {
+            tombol.backgroundTintList =
+                ColorStateList.valueOf(warnaTidakAktif)
+
+            tombol.setTextColor(warnaTeksTidakAktif)
+        }
+
+        // Menentukan tombol yang sedang dipilih
+        val tombolAktif = when (kategoriDipilih) {
+            "Nature" -> btnNature
+            "Culture" -> btnCulture
+            "Adventure" -> btnAdventure
+            else -> btnSemua
+        }
+
+        // Memberikan warna hijau pada tombol aktif
+        tombolAktif.backgroundTintList =
+            ColorStateList.valueOf(warnaAktif)
+
+        tombolAktif.setTextColor(warnaTeksAktif)
+    }
+
+    // Menampilkan wisata berdasarkan kategori dan pencarian
     private fun tampilkanWisata() {
 
         layoutDaftar.removeAllViews()
@@ -155,6 +193,7 @@ class AdminManageWisataActivity : AppCompatActivity() {
         }
 
         if (hasilFilter.isEmpty()) {
+
             val kosong = TextView(this)
             kosong.text = "Destinasi wisata tidak ditemukan."
             kosong.textSize = 13f
@@ -184,21 +223,23 @@ class AdminManageWisataActivity : AppCompatActivity() {
         background.setStroke(dp(1), Color.rgb(238, 235, 224))
         kartu.background = background
 
-        // Baris informasi wisata
         val baris = LinearLayout(this)
         baris.orientation = LinearLayout.HORIZONTAL
         baris.gravity = Gravity.CENTER_VERTICAL
 
+        // Foto wisata
         val gambar = ImageView(this)
         gambar.layoutParams = LinearLayout.LayoutParams(
             dp(75),
             dp(75)
         )
         gambar.scaleType = ImageView.ScaleType.CENTER_CROP
-        gambar.setImageResource(wisata.gambarResId)
+
+        WisataImageHelper.tampilkanGambar(gambar, wisata)
 
         baris.addView(gambar)
 
+        // Informasi wisata
         val informasi = LinearLayout(this)
         informasi.orientation = LinearLayout.VERTICAL
         informasi.setPadding(dp(10), 0, 0, 0)
@@ -215,11 +256,15 @@ class AdminManageWisataActivity : AppCompatActivity() {
         lokasi.setTextColor(Color.GRAY)
 
         val kategori = TextView(this)
-        kategori.text = wisata.kategori
+        kategori.text = when (wisata.kategori.lowercase()) {
+            "nature" -> "Alam"
+            "culture" -> "Budaya"
+            "adventure" -> "Petualangan"
+            else -> wisata.kategori
+        }
         kategori.textSize = 10f
         kategori.setTextColor(Color.rgb(20, 83, 45))
 
-        // Memformat harga tiket dengan aman
         val harga = TextView(this)
         harga.text = formatHarga(wisata.hargaTiket)
         harga.textSize = 11f
@@ -252,9 +297,7 @@ class AdminManageWisataActivity : AppCompatActivity() {
         btnEdit.isAllCaps = false
         btnEdit.textSize = 11f
         btnEdit.backgroundTintList =
-            android.content.res.ColorStateList.valueOf(
-                Color.rgb(225, 243, 231)
-            )
+            ColorStateList.valueOf(Color.rgb(225, 243, 231))
         btnEdit.setTextColor(Color.rgb(20, 83, 45))
 
         val btnHapus = Button(this)
@@ -262,27 +305,17 @@ class AdminManageWisataActivity : AppCompatActivity() {
         btnHapus.isAllCaps = false
         btnHapus.textSize = 11f
         btnHapus.backgroundTintList =
-            android.content.res.ColorStateList.valueOf(
-                Color.rgb(255, 225, 225)
-            )
+            ColorStateList.valueOf(Color.rgb(255, 225, 225))
         btnHapus.setTextColor(Color.rgb(170, 40, 40))
 
         barisTombol.addView(
             btnEdit,
-            LinearLayout.LayoutParams(
-                0,
-                dp(42),
-                1f
-            )
+            LinearLayout.LayoutParams(0, dp(42), 1f)
         )
 
         barisTombol.addView(
             btnHapus,
-            LinearLayout.LayoutParams(
-                0,
-                dp(42),
-                1f
-            )
+            LinearLayout.LayoutParams(0, dp(42), 1f)
         )
 
         kartu.addView(barisTombol)
@@ -297,6 +330,7 @@ class AdminManageWisataActivity : AppCompatActivity() {
 
         // Aksi edit
         btnEdit.setOnClickListener {
+
             val intent = Intent(
                 this,
                 FormWisataActivity::class.java
@@ -312,23 +346,22 @@ class AdminManageWisataActivity : AppCompatActivity() {
         }
     }
 
-    // Mengubah harga menjadi format Rupiah
+    // Format harga menjadi Rupiah
     private fun formatHarga(harga: Any?): String {
 
         val angkaHarga: Long? = when (harga) {
 
-            is Number -> {
-                harga.toLong()
-            }
+            is Number -> harga.toLong()
 
             is String -> {
-                val angkaSaja = harga.filter { it.isDigit() }
+                val angkaSaja = harga.filter {
+                    it.isDigit()
+                }
+
                 angkaSaja.toLongOrNull()
             }
 
-            else -> {
-                null
-            }
+            else -> null
         }
 
         if (angkaHarga == null) {
@@ -345,7 +378,7 @@ class AdminManageWisataActivity : AppCompatActivity() {
         return formatRupiah.format(angkaHarga)
     }
 
-    // Dialog konfirmasi hapus
+    // Konfirmasi hapus wisata
     private fun konfirmasiHapus(wisata: Wisata) {
 
         AlertDialog.Builder(this)
@@ -359,19 +392,31 @@ class AdminManageWisataActivity : AppCompatActivity() {
                 val hasil = dao.deleteWisata(wisata.id)
 
                 if (hasil > 0) {
+
+                    // Hapus foto lokal jika ada
+                    val pathFoto = wisata.gambarPath
+
+                    if (!pathFoto.isNullOrEmpty()) {
+
+                        val fileFoto = File(pathFoto)
+
+                        if (fileFoto.exists()) {
+                            fileFoto.delete()
+                        }
+                    }
+
                     muatDataWisata()
 
-                    android.widget.Toast.makeText(
+                    Toast.makeText(
                         this,
                         "Destinasi berhasil dihapus",
-                        android.widget.Toast.LENGTH_SHORT
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             }
             .show()
     }
 
-    // Mengubah dp menjadi pixel
     private fun dp(nilai: Int): Int {
         return (
                 nilai * resources.displayMetrics.density

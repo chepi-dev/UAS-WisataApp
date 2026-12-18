@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_surface"
     android:orientation="vertical"
-    android:background="@color/bg_surface">
+    android:paddingTop="20dp">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -21,64 +23,44 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
+                <!-- Badge MODE ADMIN dengan Ikon Perisai -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:background="@drawable/bg_payment_option"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_payment_option"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="5dp"
                         android:text="MODE ADMIN"
                         android:textColor="@color/emerald_primary"
-                        android:textSize="10sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Halo, Admin Jelantara"
-                        android:textColor="@color/text_primary"
-                        android:textSize="19sp"
+                        android:textSize="10sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Kelola destinasi dan aktivitas aplikasi dengan mudah"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:id="@+id/btnNotifikasiAdmin"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_payment_option"
-                    android:gravity="center"
-                    android:text="♧"
-                    android:textColor="@color/emerald_primary"
-                    android:textSize="20sp" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Halo, Admin Jelantara"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/btnProfilAdmin"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_payment_option"
-                    android:gravity="center"
-                    android:text="♙"
-                    android:textColor="@color/emerald_primary"
-                    android:textSize="20sp" />
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Kelola destinasi dan aktivitas aplikasi dengan mudah"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
 
             </LinearLayout>
 
@@ -86,7 +68,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
+                android:layout_marginTop="24dp"
                 android:text="Ringkasan"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
@@ -98,28 +80,36 @@
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
+                <!-- Total Destinasi -->
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="105dp"
+                    android:layout_height="118dp"
                     android:layout_marginEnd="5dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_payment_option"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="8dp">
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="△"
-                        android:textColor="@color/emerald_primary"
-                        android:textSize="18sp" />
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_circle_soft"
+                        android:backgroundTint="#E8F5E9">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Total Destinasi"
+                            android:src="@drawable/destinasi" />
+                    </FrameLayout>
 
                     <TextView
                         android:id="@+id/tvJumlahWisata"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="6dp"
                         android:text="0"
                         android:textColor="@color/text_primary"
                         android:textSize="22sp"
@@ -134,28 +124,36 @@
 
                 </LinearLayout>
 
+                <!-- Total Pesanan -->
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="105dp"
+                    android:layout_height="118dp"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_payment_option"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="8dp">
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▤"
-                        android:textColor="#E07A3F"
-                        android:textSize="18sp" />
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_circle_soft"
+                        android:backgroundTint="#FFF3E0">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Total Pesanan"
+                            android:src="@drawable/pesanan" />
+                    </FrameLayout>
 
                     <TextView
                         android:id="@+id/tvJumlahPesanan"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="6dp"
                         android:text="0"
                         android:textColor="@color/text_primary"
                         android:textSize="22sp"
@@ -170,28 +168,36 @@
 
                 </LinearLayout>
 
+                <!-- Total Pengguna -->
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="105dp"
+                    android:layout_height="118dp"
                     android:layout_marginStart="5dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_payment_option"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="8dp">
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="♧"
-                        android:textColor="@color/emerald_primary"
-                        android:textSize="18sp" />
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_circle_soft"
+                        android:backgroundTint="#E3F2FD">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Total Pengguna"
+                            android:src="@drawable/pengguna" />
+                    </FrameLayout>
 
                     <TextView
                         android:id="@+id/tvJumlahPengguna"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="6dp"
                         android:text="0"
                         android:textColor="@color/text_primary"
                         android:textSize="22sp"
@@ -212,7 +218,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="24dp"
                 android:text="Navigasi Cepat"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
@@ -224,101 +230,76 @@
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
+                <!-- Kelola Wisata -->
                 <LinearLayout
                     android:id="@+id/btnKelolaWisata"
                     android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_marginEnd="5dp"
+                    android:layout_height="108dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_payment_option"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="8dp">
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:background="@drawable/bg_status_active"
-                        android:gravity="center"
-                        android:text="◎"
-                        android:textColor="@color/emerald_primary"
-                        android:textSize="22sp" />
+                    <FrameLayout
+                        android:layout_width="46dp"
+                        android:layout_height="46dp">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Kelola Wisata"
+                            android:src="@drawable/wisata" />
+                    </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
+                        android:layout_marginTop="8dp"
                         android:text="Kelola Wisata"
                         android:textColor="@color/text_primary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
 
+                <!-- Kelola Pesanan -->
                 <LinearLayout
                     android:id="@+id/btnKelolaPesanan"
                     android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_marginHorizontal="4dp"
+                    android:layout_height="108dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_payment_option"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="8dp">
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:background="@drawable/bg_status_active"
-                        android:gravity="center"
-                        android:text="▤"
-                        android:textColor="@color/emerald_primary"
-                        android:textSize="22sp" />
+                    <FrameLayout
+                        android:layout_width="46dp"
+                        android:layout_height="46dp">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Kelola Pesanan"
+                            android:src="@drawable/pesanan" />
+                    </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
+                        android:layout_marginTop="8dp"
                         android:text="Kelola Pesanan"
                         android:textColor="@color/text_primary"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/btnDataPengguna"
-                    android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_payment_option"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <TextView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:background="@drawable/bg_status_active"
-                        android:gravity="center"
-                        android:text="♧"
-                        android:textColor="@color/emerald_primary"
-                        android:textSize="22sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:text="Data Pengguna"
-                        android:textColor="@color/text_primary"
-                        android:textSize="11sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
@@ -329,7 +310,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="24dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -348,7 +329,7 @@
                     android:layout_height="wrap_content"
                     android:text="Lihat Semua"
                     android:textColor="@color/emerald_primary"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
@@ -358,9 +339,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:orientation="vertical">
-
-            </LinearLayout>
+                android:orientation="vertical" />
 
             <View
                 android:layout_width="match_parent"
@@ -373,12 +352,13 @@
     <!-- Bottom Navigation -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="65dp"
+        android:layout_height="64dp"
         android:background="@color/white"
         android:elevation="8dp"
         android:gravity="center"
         android:orientation="horizontal">
 
+        <!-- Dashboard -->
         <LinearLayout
             android:id="@+id/navDashboardAdmin"
             android:layout_width="0dp"
@@ -387,16 +367,16 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="▦"
-                android:textColor="@color/emerald_primary"
-                android:textSize="20sp" />
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:contentDescription="Dashboard"
+                android:src="@drawable/dashboard" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
                 android:text="Dashboard"
                 android:textColor="@color/emerald_primary"
                 android:textSize="10sp"
@@ -404,52 +384,53 @@
 
         </LinearLayout>
 
+        <!-- Data Pengguna -->
         <LinearLayout
-            android:id="@+id/navKelolaWisataAdmin"
+            android:id="@+id/navDataPenggunaAdmin"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="△"
-                android:textColor="@color/text_secondary"
-                android:textSize="20sp" />
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="20dp"
+                android:contentDescription="Data Pengguna"
+                android:src="@drawable/pengguna" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Kelola Wisata"
+                android:layout_marginTop="3dp"
+                android:text="Data Pengguna"
                 android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
 
         </LinearLayout>
 
+        <!-- Profil Admin -->
         <LinearLayout
-            android:id="@+id/navPesananAdmin"
+            android:id="@+id/navProfilAdmin"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="▤"
-                android:textColor="@color/text_secondary"
-                android:textSize="20sp" />
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Profil Admin"
+                android:src="@drawable/profil" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pesanan"
+                android:layout_marginTop="3dp"
+                android:text="Profil Admin"
                 android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
-
 
         </LinearLayout>
 

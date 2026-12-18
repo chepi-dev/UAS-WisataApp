@@ -17,12 +17,20 @@ data class Wisata(
     val koordinatMaps: String,
     val gambarResId: Int,
 
-    // Kumpulan gambar untuk slide di halaman Detail
-    // Jika belum diisi, otomatis menggunakan gambarResId
-    val gambarResIds: ArrayList<Int> = arrayListOf(gambarResId)
+    // Foto bawaan aplikasi
+    val gambarResIds: ArrayList<Int> = arrayListOf(gambarResId),
+
+    // Path foto galeri pertama (untuk kompatibilitas dengan kode lama)
+    val gambarPath: String? = null,
+
+    // Daftar seluruh foto yang dipilih dari galeri
+    val gambarPaths: ArrayList<String> = if (!gambarPath.isNullOrEmpty()) {
+        arrayListOf(gambarPath)
+    } else {
+        arrayListOf()
+    }
 
 ) : Parcelable {
-
 
     constructor(parcel: Parcel) : this(
         id = parcel.readInt(),
@@ -36,10 +44,11 @@ data class Wisata(
         deskripsi = parcel.readString().orEmpty(),
         koordinatMaps = parcel.readString().orEmpty(),
         gambarResId = parcel.readInt(),
-        gambarResIds = parcel.createIntArray()?.toCollection(ArrayList())
-            ?: arrayListOf()
+        gambarResIds = parcel.createIntArray()
+            ?.toCollection(ArrayList()) ?: arrayListOf(),
+        gambarPath = parcel.readString(),
+        gambarPaths = parcel.createStringArrayList() ?: arrayListOf()
     )
-
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(id)
@@ -54,6 +63,8 @@ data class Wisata(
         parcel.writeString(koordinatMaps)
         parcel.writeInt(gambarResId)
         parcel.writeIntArray(gambarResIds.toIntArray())
+        parcel.writeString(gambarPath)
+        parcel.writeStringList(gambarPaths)
     }
 
     override fun describeContents(): Int = 0

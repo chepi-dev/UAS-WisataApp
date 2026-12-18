@@ -18,21 +18,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:paddingBottom="24dp"
+            android:paddingTop="20dp">
 
             <!-- Header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="18dp">
+                android:paddingHorizontal="18dp"
+                >
 
                 <ImageButton
                     android:id="@+id/btn_booking_back"
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:background="@drawable/bg_category"
-                    android:src="@drawable/icon_kembali"
+                    android:src="@drawable/ic_arrow_back"
                     android:scaleType="centerInside"
                     android:padding="10dp"
                     android:contentDescription="Kembali" />
@@ -198,12 +200,12 @@
                     android:paddingHorizontal="15dp"
                     android:paddingVertical="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▦"
-                        android:textColor="@color/emerald_primary"
-                        android:textSize="22sp" />
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_my_calendar"
+                        android:contentDescription="Kalender"
+                        app:tint="@color/emerald_primary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -233,11 +235,11 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@android:drawable/ic_menu_my_calendar"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/kalender"
                         android:contentDescription="Pilih tanggal"
-                        app:tint="@color/text_secondary" />
+                        />
 
                 </LinearLayout>
 
@@ -306,9 +308,11 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:background="@drawable/bg_category"
-                        android:src="@android:drawable/ic_delete"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/remove"
                         android:contentDescription="Kurangi tiket"
-                        app:tint="@color/emerald_primary" />
+                        />
 
                     <TextView
                         android:id="@+id/tv_booking_quantity"
@@ -325,9 +329,11 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:background="@drawable/bg_category"
-                        android:src="@android:drawable/ic_input_add"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/add"
                         android:contentDescription="Tambah tiket"
-                        app:tint="@color/emerald_primary" />
+                        />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

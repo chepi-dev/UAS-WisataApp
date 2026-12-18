@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.UI.user
 
 import android.content.Intent
@@ -14,6 +15,7 @@ import androidx.cardview.widget.CardView
 import com.example.wisataapp.Data.SessionManager
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.R
+import com.example.wisataapp.UI.auth.LoginActivity
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -58,20 +60,23 @@ class BookingActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_booking)
 
         sessionManager = SessionManager(this)
 
-        val emailAktif = sessionManager.getUserEmail()
-        if (!sessionManager.isLoggedIn() || emailAktif.isEmpty() || emailAktif == "tamu@jelantara.id") {
-            Toast.makeText(this, "Silakan login terlebih dahulu untuk memesan tiket", Toast.LENGTH_SHORT).show()
-            val intentLogin = Intent(this, com.example.wisataapp.UI.auth.LoginActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-            startActivity(intentLogin)
+        // Tamu tidak boleh membuat pesanan.
+        if (!penggunaSudahLogin()) {
+            Toast.makeText(
+                this,
+                "Silakan login terlebih dahulu untuk memesan tiket",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
             return
         }
+
+        setContentView(R.layout.activity_booking)
 
         ivDestination = findViewById(R.id.iv_booking_destination)
         tvCategory = findViewById(R.id.tv_booking_category)
@@ -101,18 +106,19 @@ class BookingActivity : AppCompatActivity() {
         }
 
         if (dataWisata == null) {
-            Toast.makeText(this, "Data wisata tidak ditemukan", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Data wisata tidak ditemukan",
+                Toast.LENGTH_SHORT
+            ).show()
             finish()
             return
         }
 
         wisata = dataWisata
 
-        // Otomatis isi nama pemesan dari sesi akun aktif (bisa diedit pengguna)
-        val defaultNama = sessionManager.getUserName()
-        if (defaultNama != "Tamu Jelantara") {
-            etCustomerName.setText(defaultNama)
-        }
+        // Mengisi nama pemesan dari akun yang sedang login.
+        etCustomerName.setText(sessionManager.getUserName())
 
         hargaTiket = wisata.hargaTiket
             .filter { it.isDigit() }
@@ -125,8 +131,18 @@ class BookingActivity : AppCompatActivity() {
         hitungTotal()
     }
 
+    private fun penggunaSudahLogin(): Boolean {
+        val email = sessionManager.getUserEmail().trim()
+
+        return sessionManager.isLoggedIn() &&
+                email.isNotEmpty() &&
+                !email.equals("tamu@jelantara.id", ignoreCase = true)
+    }
+
     private fun formatRupiah(nilai: Long): String {
-        val format = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
+        val format = NumberFormat.getNumberInstance(
+            Locale.forLanguageTag("id-ID")
+        )
         return "Rp ${format.format(nilai)}"
     }
 
@@ -138,26 +154,36 @@ class BookingActivity : AppCompatActivity() {
         tvPrice.text = "${formatRupiah(hargaTiket)} / orang / hari"
     }
 
-    // Pemilih rentang tanggal kunjungan (bisa 1 hari maupun beberapa hari)
     private fun aturTanggal() {
         val bukaDatePicker = {
             val constraints = CalendarConstraints.Builder()
                 .setValidator(DateValidatorPointForward.now())
                 .build()
 
-            val dateRangePicker = MaterialDatePicker.Builder.dateRangePicker()
-                .setTitleText("Pilih Tanggal Kunjungan")
-                .setCalendarConstraints(constraints)
-                .build()
+            val dateRangePicker =
+                MaterialDatePicker.Builder.dateRangePicker()
+                    .setTitleText("Pilih Tanggal Kunjungan")
+                    .setCalendarConstraints(constraints)
+                    .build()
 
             dateRangePicker.addOnPositiveButtonClickListener { selection ->
-                val startMillis = selection.first ?: return@addOnPositiveButtonClickListener
+
+                val startMillis =
+                    selection.first ?: return@addOnPositiveButtonClickListener
+
                 val endMillis = selection.second ?: startMillis
 
-                val selisihHari = TimeUnit.MILLISECONDS.toDays(endMillis - startMillis).toInt() + 1
+                val selisihHari =
+                    TimeUnit.MILLISECONDS.toDays(
+                        endMillis - startMillis
+                    ).toInt() + 1
+
                 jumlahHari = if (selisihHari < 1) 1 else selisihHari
 
-                val sdf = SimpleDateFormat("dd MMM yyyy", Locale.forLanguageTag("id-ID")).apply {
+                val sdf = SimpleDateFormat(
+                    "dd MMM yyyy",
+                    Locale.forLanguageTag("id-ID")
+                ).apply {
                     timeZone = TimeZone.getTimeZone("UTC")
                 }
 
@@ -170,12 +196,21 @@ class BookingActivity : AppCompatActivity() {
                     "$tglMulai - $tglSelesai ($jumlahHari Hari)"
                 }
 
-                tvDate.text = if (jumlahHari == 1) tglMulai else "$tglMulai - $tglSelesai"
+                tvDate.text = if (jumlahHari == 1) {
+                    tglMulai
+                } else {
+                    "$tglMulai - $tglSelesai"
+                }
+
                 tvDuration.text = "Durasi kunjungan: $jumlahHari hari"
+
                 hitungTotal()
             }
 
-            dateRangePicker.show(supportFragmentManager, "DATE_RANGE_PICKER")
+            dateRangePicker.show(
+                supportFragmentManager,
+                "DATE_RANGE_PICKER"
+            )
         }
 
         cardDate.setOnClickListener { bukaDatePicker() }
@@ -188,7 +223,11 @@ class BookingActivity : AppCompatActivity() {
                 jumlahTiket++
                 perbaruiJumlahTiket()
             } else {
-                Toast.makeText(this, "Maksimal 20 tiket", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Maksimal 20 tiket",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
 
@@ -209,17 +248,37 @@ class BookingActivity : AppCompatActivity() {
         val subtotal = hargaTiket * jumlahTiket * jumlahHari
         val total = subtotal + biayaLayanan
 
-        tvSubtotalLabel.text = "Harga tiket ($jumlahTiket org x $jumlahHari hari)"
+        tvSubtotalLabel.text =
+            "Harga tiket ($jumlahTiket org x $jumlahHari hari)"
+
         tvSubtotal.text = formatRupiah(subtotal)
         tvServiceFee.text = formatRupiah(biayaLayanan)
         tvTotal.text = formatRupiah(total)
     }
 
     private fun aturTombol() {
-        btnBack.setOnClickListener { finish() }
+        btnBack.setOnClickListener {
+            finish()
+        }
 
         btnContinue.setOnClickListener {
-            val namaPemesan = etCustomerName.text.toString().trim()
+
+            // Periksa kembali sebelum lanjut ke pembayaran.
+            if (!penggunaSudahLogin()) {
+                Toast.makeText(
+                    this,
+                    "Silakan login terlebih dahulu",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                startActivity(Intent(this, LoginActivity::class.java))
+                finish()
+                return@setOnClickListener
+            }
+
+            val namaPemesan =
+                etCustomerName.text.toString().trim()
+
             if (namaPemesan.isEmpty()) {
                 etCustomerName.error = "Nama pemesan wajib diisi"
                 etCustomerName.requestFocus()
@@ -227,14 +286,21 @@ class BookingActivity : AppCompatActivity() {
             }
 
             if (tanggalKunjungan.isEmpty()) {
-                Toast.makeText(this, "Silakan pilih tanggal kunjungan terlebih dahulu", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Silakan pilih tanggal kunjungan terlebih dahulu",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
             val subtotal = hargaTiket * jumlahTiket * jumlahHari
             val total = subtotal + biayaLayanan
 
-            val intent = Intent(this, PaymentActivity::class.java).apply {
+            val intentPayment = Intent(
+                this,
+                PaymentActivity::class.java
+            ).apply {
                 putExtra("EXTRA_WISATA", wisata)
                 putExtra("EXTRA_NAMA_PEMESAN", namaPemesan)
                 putExtra("EXTRA_TANGGAL", tanggalKunjungan)
@@ -242,7 +308,8 @@ class BookingActivity : AppCompatActivity() {
                 putExtra("EXTRA_JUMLAH", jumlahTiket)
                 putExtra("EXTRA_TOTAL", total)
             }
-            startActivity(intent)
+
+            startActivity(intentPayment)
         }
     }
 }

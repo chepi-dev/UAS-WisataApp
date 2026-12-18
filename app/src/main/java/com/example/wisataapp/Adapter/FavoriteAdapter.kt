@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.Adapter
 
 import android.view.LayoutInflater
@@ -6,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.wisataapp.Helper.WisataImageHelper
 import com.example.wisataapp.Model.Wisata
 import com.example.wisataapp.R
 
@@ -51,7 +53,11 @@ class FavoriteAdapter(
     ) {
         val wisata = daftarWisata[position]
 
-        holder.ivFavoriteImage.setImageResource(wisata.gambarResId)
+        WisataImageHelper.tampilkanGambar(
+            holder.ivFavoriteImage,
+            wisata
+        )
+
         holder.tvFavoriteName.text = wisata.nama
         holder.tvFavoritePrice.text = wisata.hargaTiket
         holder.tvFavoriteRating.text = "★ ${wisata.rating}"

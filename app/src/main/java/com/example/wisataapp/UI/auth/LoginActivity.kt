@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.UI.auth
 
 import android.content.Intent
@@ -40,26 +41,37 @@ class LoginActivity : AppCompatActivity() {
             prosesLogin()
         }
 
+        // Masuk tanpa akun sebagai tamu
         btnGuest.setOnClickListener {
-            sessionManager.saveSession("Tamu Jelantara", "tamu@jelantara.id", "user")
+            sessionManager.saveGuestSession()
             masukKeBerandaUser()
         }
 
         tvRegister.setOnClickListener {
-            startActivity(Intent(this, RegistrationActivity::class.java))
+            startActivity(
+                Intent(this, RegistrationActivity::class.java)
+            )
         }
 
+        // Membuka halaman lupa password
         tvForgot.setOnClickListener {
-            Toast.makeText(this, "Gunakan akun terdaftar atau admin@jelantara.id (admin123)", Toast.LENGTH_LONG).show()
+            startActivity(
+                Intent(this, ForgotPasswordActivity::class.java)
+            )
         }
     }
 
     private fun prosesLogin() {
+
         val email = etEmail.text.toString().trim()
         val password = etPassword.text.toString()
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Email dan kata sandi harus diisi", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Email dan kata sandi harus diisi",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -69,23 +81,46 @@ class LoginActivity : AppCompatActivity() {
         }
 
         val user = userDao.loginUser(email, password)
+
         if (user != null) {
-            sessionManager.saveSession(user.nama, user.email, user.role)
-            Toast.makeText(this, "Selamat datang, ${user.nama}!", Toast.LENGTH_SHORT).show()
+
+            sessionManager.saveSession(
+                user.nama,
+                user.email,
+                user.role
+            )
+
+            Toast.makeText(
+                this,
+                "Selamat datang, ${user.nama}!",
+                Toast.LENGTH_SHORT
+            ).show()
 
             if (user.role == "admin") {
-                startActivity(Intent(this, AdminDashboardActivity::class.java))
+
+                startActivity(
+                    Intent(this, AdminDashboardActivity::class.java)
+                )
                 finish()
+
             } else {
                 masukKeBerandaUser()
             }
+
         } else {
-            Toast.makeText(this, "Email atau kata sandi salah", Toast.LENGTH_SHORT).show()
+
+            Toast.makeText(
+                this,
+                "Email atau kata sandi salah",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
     private fun masukKeBerandaUser() {
-        startActivity(Intent(this, MainActivity::class.java))
+        startActivity(
+            Intent(this, MainActivity::class.java)
+        )
         finish()
     }
 }

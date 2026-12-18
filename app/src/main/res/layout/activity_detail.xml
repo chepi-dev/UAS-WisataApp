@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_surface">
+    android:background="@color/bg_surface"
+    >
 
     <ScrollView
         android:layout_width="match_parent"
@@ -18,7 +19,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="20dp">
+            android:paddingBottom="20dp"
+            >
 
             <!-- Galeri foto destinasi -->
             <FrameLayout
@@ -46,7 +48,7 @@
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         android:background="@drawable/bg_category"
-                        android:src="@drawable/icon_kembali"
+                        android:src="@drawable/ic_arrow_back"
                         android:scaleType="centerInside"
                         android:padding="10dp"
                         android:contentDescription="Kembali"
@@ -129,7 +131,7 @@
                             android:background="@drawable/bg_category"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="6dp"
-                            android:text="Nature"
+                            android:text="Alam"
                             android:textColor="@color/emerald_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -194,7 +196,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="◷  Jam Buka"
+                                    android:text="🕑 Jam Buka"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="12sp" />
 
@@ -229,7 +231,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="▣  Harga Tiket"
+                                    android:text="💲Harga Tiket"
                                     android:textColor="@color/text_secondary"
                                     android:textSize="12sp" />
 
@@ -298,7 +300,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="⌖  Lokasi Destinasi"
+                        android:text="📍Lokasi Destinasi"
                         android:textColor="@color/emerald_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -318,7 +320,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="14dp"
                         android:backgroundTint="@color/emerald_primary"
-                        android:text="▣  Buka Google Maps"
+                        android:text="Buka Google Maps"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
                         android:textStyle="bold" />
