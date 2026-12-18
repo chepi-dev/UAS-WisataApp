@@ -77,6 +77,10 @@ class DetailActivity : AppCompatActivity() {
         binding.tvDetailHarga.text = wisata.hargaTiket
         binding.tvDetailHargaBottom.text = wisata.hargaTiket
         binding.tvDetailDeskripsi.text = wisata.deskripsi
+
+        binding.tvDetailRatingBig.text = String.format(java.util.Locale.US, "%.1f", wisata.rating)
+        binding.rbDetailRating.rating = wisata.rating.toFloat()
+        binding.tvDetailUlasanCount.text = "Berdasarkan ${wisata.jumlahUlasan} ulasan pengunjung"
     }
 
     // Mengubah kategori database menjadi bahasa Indonesia

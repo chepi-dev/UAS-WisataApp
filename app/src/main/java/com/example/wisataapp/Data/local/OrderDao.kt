@@ -71,6 +71,22 @@ class OrderDao(context: Context) {
         return list.reversed()
     }
 
+    fun getOrderByBookingCode(bookingCode: String): Order? {
+        val db = dbHelper.readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT * FROM ${AppDatabase.TABLE_ORDERS} WHERE bookingCode = ?",
+            arrayOf(bookingCode)
+        )
+
+        val order = if (cursor.moveToFirst()) {
+            cursorToOrder(cursor)
+        } else {
+            null
+        }
+
+        cursor.close()
+        return order
+    }
     private fun cursorToOrder(cursor: Cursor): Order {
         val namaIndex = cursor.getColumnIndex("namaPemesan")
         val namaPemesan = if (namaIndex != -1) {

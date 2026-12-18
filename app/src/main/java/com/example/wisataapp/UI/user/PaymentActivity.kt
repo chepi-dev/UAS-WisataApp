@@ -1,12 +1,16 @@
-
 package com.example.wisataapp.UI.user
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
@@ -30,6 +34,11 @@ class PaymentActivity : AppCompatActivity() {
     private lateinit var tvTotal: TextView
 
     private lateinit var rgPaymentMethod: RadioGroup
+    private lateinit var layoutQrisInfo: LinearLayout
+    private lateinit var layoutBcaInfo: LinearLayout
+    private lateinit var tvBcaNumber: TextView
+    private lateinit var btnCopyBca: Button
+
     private lateinit var btnBack: ImageButton
     private lateinit var btnPay: Button
 
@@ -47,14 +56,12 @@ class PaymentActivity : AppCompatActivity() {
 
         sessionManager = SessionManager(this)
 
-        // Tamu tidak boleh masuk ke halaman pembayaran.
         if (!penggunaSudahLogin()) {
             Toast.makeText(
                 this,
                 "Silakan login terlebih dahulu untuk melanjutkan pembayaran",
                 Toast.LENGTH_SHORT
             ).show()
-
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
             return
@@ -69,10 +76,14 @@ class PaymentActivity : AppCompatActivity() {
         tvTotal = findViewById(R.id.tv_payment_total)
 
         rgPaymentMethod = findViewById(R.id.rg_payment_method)
+        layoutQrisInfo = findViewById(R.id.layout_qris_info)
+        layoutBcaInfo = findViewById(R.id.layout_bca_info)
+        tvBcaNumber = findViewById(R.id.tv_bca_number)
+        btnCopyBca = findViewById(R.id.btn_copy_bca)
+
         btnBack = findViewById(R.id.btn_payment_back)
         btnPay = findViewById(R.id.btn_pay_now)
 
-        // Jika data tidak lengkap, hentikan proses.
         if (!ambilDataPesanan()) {
             Toast.makeText(
                 this,
@@ -84,38 +95,30 @@ class PaymentActivity : AppCompatActivity() {
         }
 
         tampilkanRingkasan()
+        aturMetodePembayaran()
         aturTombol()
     }
 
     private fun penggunaSudahLogin(): Boolean {
         val email = sessionManager.getUserEmail().trim()
-
         return sessionManager.isLoggedIn() &&
                 email.isNotEmpty() &&
                 !email.equals("tamu@jelantara.id", ignoreCase = true)
     }
 
     private fun ambilDataPesanan(): Boolean {
-
         val dataWisata: Wisata? = if (Build.VERSION.SDK_INT >= 33) {
-            intent.getParcelableExtra(
-                "EXTRA_WISATA",
-                Wisata::class.java
-            )
+            intent.getParcelableExtra("EXTRA_WISATA", Wisata::class.java)
         } else {
             @Suppress("DEPRECATION")
             intent.getParcelableExtra("EXTRA_WISATA")
         }
 
-        if (dataWisata == null) {
-            return false
-        }
+        if (dataWisata == null) return false
 
         wisata = dataWisata
-
         namaPemesan = intent.getStringExtra("EXTRA_NAMA_PEMESAN")
             ?: sessionManager.getUserName()
-
         tanggal = intent.getStringExtra("EXTRA_TANGGAL") ?: ""
         durasiHari = intent.getIntExtra("EXTRA_DURASI_HARI", 1)
         jumlah = intent.getIntExtra("EXTRA_JUMLAH", 1)
@@ -128,57 +131,65 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     private fun formatRupiah(nilai: Long): String {
-        val format = NumberFormat.getNumberInstance(
-            Locale.forLanguageTag("id-ID")
-        )
+        val format = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
         return "Rp ${format.format(nilai)}"
     }
 
     private fun tampilkanRingkasan() {
         WisataImageHelper.tampilkanGambar(ivDestination, wisata)
-
         tvName.text = wisata.nama
         tvDate.text = tanggal
-        tvGuest.text =
-            "$namaPemesan • $jumlah Pengunjung ($durasiHari Hari)"
+        tvGuest.text = "$namaPemesan • $jumlah Pengunjung ($durasiHari Hari)"
         tvTotal.text = formatRupiah(totalPembayaran)
     }
 
-    private fun aturTombol() {
+    private fun aturMetodePembayaran() {
+        // Default: QRIS tampil
+        layoutQrisInfo.visibility = View.VISIBLE
+        layoutBcaInfo.visibility = View.GONE
 
+        rgPaymentMethod.setOnCheckedChangeListener { _, checkedId ->
+            when (checkedId) {
+                R.id.rb_qris -> {
+                    layoutQrisInfo.visibility = View.VISIBLE
+                    layoutBcaInfo.visibility = View.GONE
+                }
+                R.id.rb_bank -> {
+                    layoutQrisInfo.visibility = View.GONE
+                    layoutBcaInfo.visibility = View.VISIBLE
+                }
+            }
+        }
+
+        btnCopyBca.setOnClickListener {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clip = ClipData.newPlainText("No. Rekening BCA", tvBcaNumber.text.toString())
+            clipboard.setPrimaryClip(clip)
+            Toast.makeText(this, "No. rekening BCA disalin", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun aturTombol() {
         btnBack.setOnClickListener {
             finish()
         }
 
         btnPay.setOnClickListener {
-
-            // Periksa kembali sebelum menyimpan pesanan.
             if (!penggunaSudahLogin()) {
-                Toast.makeText(
-                    this,
-                    "Silakan login terlebih dahulu",
-                    Toast.LENGTH_SHORT
-                ).show()
-
+                Toast.makeText(this, "Silakan login terlebih dahulu", Toast.LENGTH_SHORT).show()
                 startActivity(Intent(this, LoginActivity::class.java))
                 finish()
                 return@setOnClickListener
             }
 
-            val metodePembayaran =
-                when (rgPaymentMethod.checkedRadioButtonId) {
-                    R.id.rb_qris -> "QRIS"
-                    R.id.rb_bank -> "Transfer Bank"
-                    R.id.rb_ewallet -> "E-Wallet"
-                    else -> ""
-                }
+            val metodePembayaran = when (rgPaymentMethod.checkedRadioButtonId) {
+                R.id.rb_qris -> "QRIS"
+                R.id.rb_bank -> "Transfer Bank BCA (1234567890)"
+                else -> ""
+            }
 
             if (metodePembayaran.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "Silakan pilih metode pembayaran",
-                    Toast.LENGTH_SHORT
-                ).show()
+                Toast.makeText(this, "Silakan pilih metode pembayaran", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -188,22 +199,14 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     private fun simpanPesanan(metodePembayaran: String) {
-
-        // Pemeriksaan terakhir sebelum menyimpan ke database.
         if (!penggunaSudahLogin()) {
             btnPay.isEnabled = true
-            Toast.makeText(
-                this,
-                "Login diperlukan untuk menyimpan pesanan",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(this, "Login diperlukan untuk menyimpan pesanan", Toast.LENGTH_SHORT).show()
             return
         }
 
         val orderDao = OrderDao(this)
-
-        val kodeBooking =
-            "JLN-${System.currentTimeMillis().toString().takeLast(6)}"
+        val kodeBooking = "JLN-${System.currentTimeMillis().toString().takeLast(6)}"
 
         val orderBaru = Order(
             bookingCode = kodeBooking,
@@ -225,11 +228,7 @@ class PaymentActivity : AppCompatActivity() {
 
         if (hasilSimpan == -1L) {
             btnPay.isEnabled = true
-
-            val intentGagal = Intent(
-                this,
-                PaymentFailedActivity::class.java
-            ).apply {
+            val intentGagal = Intent(this, PaymentFailedActivity::class.java).apply {
                 putExtra("EXTRA_NAMA_WISATA", wisata.nama)
                 putExtra("EXTRA_NAMA_PEMESAN", namaPemesan)
                 putExtra("EXTRA_TOTAL", totalPembayaran)
@@ -239,16 +238,12 @@ class PaymentActivity : AppCompatActivity() {
                 putExtra("EXTRA_DURASI_HARI", durasiHari)
                 putExtra("EXTRA_JUMLAH", jumlah)
             }
-
             startActivity(intentGagal)
             finish()
             return
         }
 
-        val intentETicket = Intent(
-            this,
-            ETicketActivity::class.java
-        ).apply {
+        val intentETicket = Intent(this, ETicketActivity::class.java).apply {
             putExtra("EXTRA_KODE_BOOKING", kodeBooking)
             putExtra("EXTRA_NAMA_PEMESAN", namaPemesan)
             putExtra("EXTRA_NAMA_WISATA", wisata.nama)

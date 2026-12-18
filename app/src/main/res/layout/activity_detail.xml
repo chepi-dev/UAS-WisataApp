@@ -5,8 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/bg_surface"
-    >
+    android:background="@color/bg_surface">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -19,13 +18,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="20dp"
-            >
+            android:paddingBottom="24dp">
 
             <!-- Galeri foto destinasi -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="280dp">
+                android:layout_height="300dp">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_detail_images"
@@ -41,6 +39,7 @@
                     android:layout_gravity="top"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
+                    android:elevation="6dp"
                     android:padding="18dp">
 
                     <ImageButton
@@ -51,8 +50,8 @@
                         android:src="@drawable/ic_arrow_back"
                         android:scaleType="centerInside"
                         android:padding="10dp"
+                        android:elevation="2dp"
                         android:contentDescription="Kembali"
-                        android:visibility="visible"
                         android:clickable="true"
                         android:focusable="true" />
 
@@ -63,13 +62,14 @@
 
                     <ImageButton
                         android:id="@+id/btn_share_location"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
                         android:layout_marginEnd="10dp"
                         android:background="@drawable/bg_category"
                         android:src="@drawable/icon_bagikan"
                         android:scaleType="centerInside"
                         android:padding="10dp"
+                        android:elevation="2dp"
                         android:contentDescription="Bagikan wisata" />
 
                     <ImageButton
@@ -80,6 +80,7 @@
                         android:src="@drawable/like"
                         android:scaleType="centerInside"
                         android:padding="10dp"
+                        android:elevation="2dp"
                         android:contentDescription="Favorit" />
 
                 </LinearLayout>
@@ -90,10 +91,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|end"
-                    android:layout_margin="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="32dp"
                     android:background="@drawable/bg_category"
+                    android:elevation="4dp"
                     android:paddingHorizontal="12dp"
-                    android:paddingVertical="7dp"
+                    android:paddingVertical="6dp"
                     android:text="1 / 3"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
@@ -106,18 +109,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="-18dp"
+                android:layout_marginTop="-24dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="22dp"
-                app:cardElevation="3dp">
+                app:cardElevation="6dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
-                    <!-- Kategori dan rating -->
+                    <!-- Kategori dan rating badge -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -129,7 +132,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_category"
-                            android:paddingHorizontal="10dp"
+                            android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
                             android:text="Alam"
                             android:textColor="@color/emerald_primary"
@@ -145,6 +148,9 @@
                             android:id="@+id/tv_detail_rating"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:background="@drawable/bg_category"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="6dp"
                             android:text="★ 4.8 (2.4k ulasan)"
                             android:textColor="@color/warning_star"
                             android:textSize="12sp"
@@ -156,17 +162,17 @@
                         android:id="@+id/tv_detail_nama"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:text="Nama Destinasi"
                         android:textColor="@color/text_primary"
-                        android:textSize="23sp"
+                        android:textSize="24sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_detail_lokasi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
+                        android:layout_marginTop="6dp"
                         android:text="Lokasi destinasi"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
@@ -175,12 +181,12 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginTop="18dp"
                         android:orientation="horizontal">
 
                         <androidx.cardview.widget.CardView
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             app:cardBackgroundColor="@color/bg_surface"
@@ -191,20 +197,21 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
-                                android:padding="12dp">
+                                android:padding="14dp">
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="🕑 Jam Buka"
+                                    android:text="Jam Operasional"
                                     android:textColor="@color/text_secondary"
-                                    android:textSize="12sp" />
+                                    android:textSize="11sp" />
 
                                 <TextView
                                     android:id="@+id/tv_detail_jam"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="7dp"
+                                    android:layout_marginTop="6dp"
+                                    android:maxLines="2"
                                     android:text="07:00 - 18:00"
                                     android:textColor="@color/text_primary"
                                     android:textSize="13sp"
@@ -215,7 +222,7 @@
 
                         <androidx.cardview.widget.CardView
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:layout_marginStart="6dp"
                             app:cardBackgroundColor="@color/bg_surface"
@@ -226,20 +233,21 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
-                                android:padding="12dp">
+                                android:padding="14dp">
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="💲Harga Tiket"
+                                    android:text="Harga Tiket"
                                     android:textColor="@color/text_secondary"
-                                    android:textSize="12sp" />
+                                    android:textSize="11sp" />
 
                                 <TextView
                                     android:id="@+id/tv_detail_harga"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="7dp"
+                                    android:layout_marginTop="6dp"
+                                    android:maxLines="2"
                                     android:text="Rp 50.000"
                                     android:textColor="@color/emerald_primary"
                                     android:textSize="13sp"
@@ -253,40 +261,111 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Deskripsi -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="24dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Deskripsi"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tv_detail_deskripsi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
-                    android:lineSpacingExtra="5dp"
-                    android:text="Deskripsi destinasi wisata"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
-            </LinearLayout>
-
-            <!-- Lokasi destinasi -->
+            <!-- Kartu Ringkasan Rating -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="22dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tv_detail_rating_big"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="4.8"
+                        android:textColor="@color/text_primary"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <RatingBar
+                            android:id="@+id/rb_detail_rating"
+                            style="?android:attr/ratingBarStyleSmall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:isIndicator="true"
+                            android:numStars="5"
+                            android:stepSize="0.1"
+                            android:rating="4.8"
+                            android:progressTint="@color/warning_star" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_ulasan_count"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Berdasarkan 0 ulasan pengunjung"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Kartu Deskripsi -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tentang Destinasi"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="10dp"
+                        android:background="#E5E7EB" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_deskripsi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="5dp"
+                        android:text="Deskripsi destinasi wisata"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Kartu Lokasi destinasi -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
                 app:cardBackgroundColor="@color/surface_low"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp">
@@ -295,12 +374,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📍Lokasi Destinasi"
+                        android:text="Lokasi Destinasi"
                         android:textColor="@color/emerald_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -309,7 +388,7 @@
                         android:id="@+id/tv_detail_lokasi_maps"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="9dp"
+                        android:layout_marginTop="6dp"
                         android:text="Alamat destinasi"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
@@ -320,7 +399,7 @@
                         android:layout_height="48dp"
                         android:layout_marginTop="14dp"
                         android:backgroundTint="@color/emerald_primary"
-                        android:text="Buka Google Maps"
+                        android:text="Buka di Google Maps"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
                         android:textStyle="bold" />
@@ -338,7 +417,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:background="@color/white"
-        android:elevation="8dp"
+        android:elevation="10dp"
         android:paddingHorizontal="18dp"
         android:paddingVertical="12dp">
 
@@ -359,7 +438,7 @@
                 android:id="@+id/tv_detail_harga_bottom"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="2dp"
                 android:text="Rp 50.000"
                 android:textColor="@color/emerald_primary"
                 android:textSize="18sp"

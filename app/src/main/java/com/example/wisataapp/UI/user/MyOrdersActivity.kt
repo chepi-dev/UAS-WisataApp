@@ -1,5 +1,6 @@
 package com.example.wisataapp.UI.user
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -157,6 +158,13 @@ class MyOrdersActivity : AppCompatActivity() {
         val builder = AlertDialog.Builder(this)
             .setTitle("Detail Pesanan")
             .setMessage(detail)
+            .setNeutralButton("Lihat E-Ticket") { _, _ ->
+                val intent = Intent(this, ETicketActivity::class.java).apply {
+                    putExtra("EXTRA_KODE_BOOKING", order.bookingCode)
+                    putExtra("EXTRA_FROM_HISTORY", true)
+                }
+                startActivity(intent)
+            }
             .setNegativeButton("Tutup", null)
 
         // Jika belum diberi rating, tampilkan tombol "Beri Rating"
