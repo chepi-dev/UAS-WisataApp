@@ -5,22 +5,23 @@
     android:layout_height="match_parent"
     android:background="@color/bg_surface"
     android:fillViewport="true"
-    android:clipToPadding="false"
-    android:paddingBottom="24dp"
-    android:descendantFocusability="beforeDescendants">
+    android:isScrollContainer="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="20dp"
+        android:descendantFocusability="beforeDescendants"
+        android:focusableInTouchMode="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingTop="20dp">
+            android:paddingTop="12dp">
 
             <ImageButton
                 android:id="@+id/btnKembaliForm"
@@ -274,11 +275,6 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textStyle="bold" />
-
-        <!-- Ruang tambahan agar form tetap bisa digulir saat keyboard terbuka -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="280dp" />
 
     </LinearLayout>
 </ScrollView>
