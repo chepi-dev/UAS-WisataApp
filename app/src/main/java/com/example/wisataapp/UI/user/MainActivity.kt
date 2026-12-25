@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.UI.user
 
 import android.app.Activity
@@ -45,11 +46,21 @@ class MainActivity : AppCompatActivity() {
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK && result.data != null) {
             val data = result.data!!
-            val lat = data.getDoubleExtra(MapPickerActivity.EXTRA_LATITUDE, 0.0)
-            val lon = data.getDoubleExtra(MapPickerActivity.EXTRA_LONGITUDE, 0.0)
-            val alamat = data.getStringExtra(MapPickerActivity.EXTRA_ALAMAT).orEmpty()
 
-            selectedCoordinates = String.format(Locale.US, "%.4f, %.4f", lat, lon)
+            val lat = data.getDoubleExtra(
+                MapPickerActivity.EXTRA_LATITUDE, 0.0
+            )
+            val lon = data.getDoubleExtra(
+                MapPickerActivity.EXTRA_LONGITUDE, 0.0
+            )
+            val alamat = data.getStringExtra(
+                MapPickerActivity.EXTRA_ALAMAT
+            ).orEmpty()
+
+            selectedCoordinates = String.format(
+                Locale.US, "%.4f, %.4f", lat, lon
+            )
+
             resolveLocationKeyword(lat, lon, alamat)
         }
     }
@@ -66,13 +77,17 @@ class MainActivity : AppCompatActivity() {
         sessionManager = SessionManager(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
             view.setPadding(
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
                 systemBars.bottom
             )
+
             insets
         }
 
@@ -91,28 +106,48 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        allWisata = wisataDao.getAllWisata()
-        filterData()
+
+        if (::wisataDao.isInitialized && ::adapter.isInitialized) {
+            allWisata = wisataDao.getAllWisata()
+            filterData()
+        }
     }
 
     private fun openMapPicker() {
         val intent = Intent(this, MapPickerActivity::class.java)
+
         if (selectedCoordinates != "-") {
-            intent.putExtra(MapPickerActivity.EXTRA_KOORDINAT_AWAL, selectedCoordinates)
-            intent.putExtra(MapPickerActivity.EXTRA_LOKASI_AWAL, selectedLocationLabel)
+            intent.putExtra(
+                MapPickerActivity.EXTRA_KOORDINAT_AWAL,
+                selectedCoordinates
+            )
+            intent.putExtra(
+                MapPickerActivity.EXTRA_LOKASI_AWAL,
+                selectedLocationLabel
+            )
         }
+
         mapPickerLauncher.launch(intent)
     }
 
-    private fun resolveLocationKeyword(lat: Double, lon: Double, alamat: String) {
+    private fun resolveLocationKeyword(
+        lat: Double,
+        lon: Double,
+        alamat: String
+    ) {
         try {
-            val geocoder = Geocoder(this, Locale.forLanguageTag("id-ID"))
+            val geocoder = Geocoder(
+                this,
+                Locale.forLanguageTag("id-ID")
+            )
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 geocoder.getFromLocation(lat, lon, 1) { addresses ->
+
                     val address = addresses.firstOrNull()
                     val province = address?.adminArea.orEmpty()
-                    val city = address?.subAdminArea ?: address?.locality.orEmpty()
+                    val city = address?.subAdminArea
+                        ?: address?.locality.orEmpty()
 
                     runOnUiThread {
                         applyPickedLocation(province, city, alamat)
@@ -120,36 +155,49 @@ class MainActivity : AppCompatActivity() {
                 }
             } else {
                 @Suppress("DEPRECATION")
-                val address = geocoder.getFromLocation(lat, lon, 1)?.firstOrNull()
+                val address = geocoder.getFromLocation(lat, lon, 1)
+                    ?.firstOrNull()
+
                 val province = address?.adminArea.orEmpty()
-                val city = address?.subAdminArea ?: address?.locality.orEmpty()
+                val city = address?.subAdminArea
+                    ?: address?.locality.orEmpty()
+
                 applyPickedLocation(province, city, alamat)
             }
+
         } catch (e: Exception) {
             applyPickedLocation("", "", alamat)
         }
     }
 
-    private fun applyPickedLocation(province: String, city: String, rawAlamat: String) {
+    private fun applyPickedLocation(
+        province: String,
+        city: String,
+        rawAlamat: String
+    ) {
         val cleanedProvince = province
             .replace("Provinsi ", "", ignoreCase = true)
             .trim()
+
         val cleanedCity = city
             .replace("Kota ", "", ignoreCase = true)
             .replace("Kabupaten ", "", ignoreCase = true)
             .trim()
 
-        // Prioritaskan provinsi (misal "Jawa Tengah"), lalu kota, lalu teks alamat dari Nominatim
         val keyword = when {
             cleanedProvince.isNotEmpty() -> cleanedProvince
             cleanedCity.isNotEmpty() -> cleanedCity
-            rawAlamat.isNotEmpty() && !rawAlamat.equals("Lokasi pilihan manual", true) -> rawAlamat
+            rawAlamat.isNotEmpty() &&
+                    !rawAlamat.equals("Lokasi pilihan manual", true) -> rawAlamat
             else -> ""
         }
 
         selectedLocationKeyword = keyword.lowercase()
+
         selectedLocationLabel = when {
-            cleanedCity.isNotEmpty() && cleanedProvince.isNotEmpty() -> "$cleanedCity, $cleanedProvince"
+            cleanedCity.isNotEmpty() && cleanedProvince.isNotEmpty() ->
+                "$cleanedCity, $cleanedProvince"
+
             keyword.isNotEmpty() -> keyword
             else -> "Lokasi Pilihan"
         }
@@ -171,9 +219,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupPopularDestinations() {
         binding.rvWisata.layoutManager = LinearLayoutManager(this)
+
         adapter = WisataAdapter(allWisata) { wisata ->
             openDetail(wisata)
         }
+
         binding.rvWisata.adapter = adapter
     }
 
@@ -183,14 +233,17 @@ class MainActivity : AppCompatActivity() {
             LinearLayoutManager.HORIZONTAL,
             false
         )
+
         recommendationAdapter = WisataHorizontalAdapter(allWisata) { wisata ->
             openDetail(wisata)
         }
+
         binding.rvRecommendation.adapter = recommendationAdapter
     }
 
     private fun setupSearchAndFilter() {
         binding.chipGroupCategory.setOnCheckedStateChangeListener { _, checkedIds ->
+
             selectedCategory = when (checkedIds.firstOrNull()) {
                 R.id.chip_all -> "All"
                 R.id.chip_nature -> "Nature"
@@ -198,17 +251,22 @@ class MainActivity : AppCompatActivity() {
                 R.id.chip_adventure -> "Adventure"
                 else -> "All"
             }
+
             filterData()
         }
 
         binding.searchView.setOnQueryTextListener(
             object : SearchView.OnQueryTextListener {
+
                 override fun onQueryTextSubmit(query: String?): Boolean {
                     return false
                 }
 
                 override fun onQueryTextChange(newText: String?): Boolean {
-                    currentQuery = newText.orEmpty().trim().lowercase()
+                    currentQuery = newText.orEmpty()
+                        .trim()
+                        .lowercase()
+
                     filterData()
                     return true
                 }
@@ -217,10 +275,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun filterData() {
+
         val baseFiltered = allWisata.filter { wisata ->
+
             val matchCategory =
                 selectedCategory == "All" ||
-                        wisata.kategori.equals(selectedCategory, ignoreCase = true)
+                        wisata.kategori.equals(
+                            selectedCategory,
+                            ignoreCase = true
+                        )
 
             val matchQuery =
                 currentQuery.isEmpty() ||
@@ -230,30 +293,28 @@ class MainActivity : AppCompatActivity() {
             matchCategory && matchQuery
         }
 
-        // Filter rekomendasi berdasarkan lokasi yang dipilih dari peta
-        val recommendationFiltered = if (selectedLocationKeyword.isNotEmpty()) {
-            val matched = baseFiltered.filter { wisata ->
-                wisata.lokasi.lowercase().contains(selectedLocationKeyword) ||
-                        selectedLocationKeyword.contains(wisata.lokasi.lowercase())
-            }
-            if (matched.isNotEmpty()) {
-                matched
+        val recommendationFiltered =
+            if (selectedLocationKeyword.isNotEmpty()) {
+
+                baseFiltered.filter { wisata ->
+                    wisata.lokasi.lowercase().contains(selectedLocationKeyword) ||
+                            selectedLocationKeyword.contains(
+                                wisata.lokasi.lowercase()
+                            )
+                }
+
             } else {
-                emptyList()
+                baseFiltered
             }
-        } else {
-            baseFiltered
+
+        // Perbarui data adapter tanpa membuat adapter baru
+        if (::adapter.isInitialized) {
+            adapter.updateData(baseFiltered)
         }
 
-        adapter = WisataAdapter(baseFiltered) { wisata ->
-            openDetail(wisata)
+        if (::recommendationAdapter.isInitialized) {
+            recommendationAdapter.updateData(recommendationFiltered)
         }
-        binding.rvWisata.adapter = adapter
-
-        recommendationAdapter = WisataHorizontalAdapter(recommendationFiltered) { wisata ->
-            openDetail(wisata)
-        }
-        binding.rvRecommendation.adapter = recommendationAdapter
     }
 
     private fun setupBottomNavigation() {
@@ -272,6 +333,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupLocationPicker() {
         binding.btnNotification.setOnClickListener {
+
             AlertDialog.Builder(this)
                 .setTitle("Pilih Lokasi Wisata")
                 .setMessage(
@@ -283,10 +345,13 @@ class MainActivity : AppCompatActivity() {
                     openMapPicker()
                 }
                 .setNeutralButton("Reset Lokasi") { _, _ ->
+
                     selectedLocationLabel = "Semua Lokasi"
                     selectedLocationKeyword = ""
                     selectedCoordinates = "-"
+
                     filterData()
+
                     Toast.makeText(
                         this,
                         "Filter lokasi direset ke semua wilayah",

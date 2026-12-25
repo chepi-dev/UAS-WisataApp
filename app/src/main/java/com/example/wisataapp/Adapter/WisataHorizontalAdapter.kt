@@ -11,7 +11,7 @@ import java.text.NumberFormat
 import java.util.Locale
 
 class WisataHorizontalAdapter(
-    private val listWisata: List<Wisata>,
+    private var listWisata: List<Wisata>,
     private val onItemClick: (Wisata) -> Unit
 ) : RecyclerView.Adapter<WisataHorizontalAdapter.WisataViewHolder>() {
 
@@ -49,8 +49,10 @@ class WisataHorizontalAdapter(
 
             tvRecommendationName.text = wisata.nama
             tvRecommendationLocation.text = wisata.lokasi
-
             tvRecommendationPrice.text = formatHarga(wisata.hargaTiket)
+
+            // Menampilkan rating wisata
+            tvRecommendationRating.text = wisata.rating
 
             root.setOnClickListener {
                 onItemClick(wisata)
@@ -58,7 +60,6 @@ class WisataHorizontalAdapter(
         }
     }
 
-    // Mengubah harga menjadi format Rupiah
     private fun formatHarga(harga: Any?): String {
 
         val angkaHarga = when (harga) {
@@ -81,5 +82,11 @@ class WisataHorizontalAdapter(
 
     override fun getItemCount(): Int {
         return listWisata.size
+    }
+
+    // Memperbarui daftar wisata
+    fun updateData(newList: List<Wisata>) {
+        listWisata = newList
+        notifyDataSetChanged()
     }
 }

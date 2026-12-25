@@ -124,24 +124,66 @@ class AppDatabase(context: Context) :
 
         if (db.isReadOnly) return
 
+        sinkronisasiWisataBawaan(db)
+    }
+
+    private fun sinkronisasiWisataBawaan(db: SQLiteDatabase) {
+
         val daftarWisata = DataDummy.getListWisata()
 
         for (item in daftarWisata) {
 
-            val values = ContentValues().apply {
+            val cursor = db.rawQuery(
+                "SELECT id FROM $TABLE_WISATA WHERE nama = ? LIMIT 1",
+                arrayOf(item.nama)
+            )
+
+            val sudahAda = cursor.moveToFirst()
+            cursor.close()
+
+            if (!sudahAda) {
+
+                val values = ContentValues().apply {
+                    put("nama", item.nama)
+                    put("lokasi", item.lokasi)
+                    put("kategori", item.kategori)
+                    put("hargaTiket", item.hargaTiket)
+                    put("jamBuka", item.jamBuka)
+                    put("rating", item.rating)
+                    put("jumlahUlasan", item.jumlahUlasan)
+                    put("deskripsi", item.deskripsi)
+                    put("koordinatMaps", item.koordinatMaps)
+                    put("gambarResId", item.gambarResId)
+                    put("gambarPath", "")
+                    put("gambarPaths", "")
+                }
+
+                db.insert(TABLE_WISATA, null, values)
+
+            } else {
+
+                // Hanya memperbarui ID gambar bawaan.
+                // Data wisata yang sudah diedit admin tetap dipertahankan.
+                val imageValues = ContentValues().apply {
+                    put("gambarResId", item.gambarResId)
+                }
+
+                db.update(
+                    TABLE_WISATA,
+                    imageValues,
+                    "nama = ?",
+                    arrayOf(item.nama)
+                )
+            }
+
+            // Memperbarui gambar pada pesanan lama.
+            val orderValues = ContentValues().apply {
                 put("gambarResId", item.gambarResId)
             }
 
             db.update(
-                TABLE_WISATA,
-                values,
-                "nama = ?",
-                arrayOf(item.nama)
-            )
-
-            db.update(
                 TABLE_ORDERS,
-                values,
+                orderValues,
                 "wisataNama = ?",
                 arrayOf(item.nama)
             )
@@ -159,7 +201,9 @@ class AppDatabase(context: Context) :
 
         db.insert(TABLE_USERS, null, adminValues)
 
-        for (item in DataDummy.getListWisata()) {
+        val daftarWisata = DataDummy.getListWisata()
+
+        for (item in daftarWisata) {
 
             val values = ContentValues().apply {
                 put("nama", item.nama)

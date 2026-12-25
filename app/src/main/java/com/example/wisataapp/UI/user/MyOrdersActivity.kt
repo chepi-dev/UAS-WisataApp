@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.UI.user
 
 import android.content.Intent
@@ -62,6 +63,7 @@ class MyOrdersActivity : AppCompatActivity() {
         rvOrders.layoutManager = LinearLayoutManager(this)
 
         setupTabs()
+        updateTabStyle()
         loadOrders()
     }
 
@@ -98,24 +100,43 @@ class MyOrdersActivity : AppCompatActivity() {
 
     private fun updateTabStyle() {
         tabAll.setBackgroundResource(
-            if (selectedTab == "All") R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
-        )
-        tabActive.setBackgroundResource(
-            if (selectedTab == "Aktif") R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
-        )
-        tabDone.setBackgroundResource(
-            if (selectedTab == "Selesai") R.drawable.bg_tab_selected else R.drawable.bg_tab_unselected
+            if (selectedTab == "All") R.drawable.bg_tab_selected
+            else R.drawable.bg_tab_unselected
         )
 
-        tabAll.setTextColor(getColor(if (selectedTab == "All") R.color.white else R.color.text_secondary))
-        tabActive.setTextColor(getColor(if (selectedTab == "Aktif") R.color.white else R.color.text_secondary))
-        tabDone.setTextColor(getColor(if (selectedTab == "Selesai") R.color.white else R.color.text_secondary))
+        tabActive.setBackgroundResource(
+            if (selectedTab == "Aktif") R.drawable.bg_tab_selected
+            else R.drawable.bg_tab_unselected
+        )
+
+        tabDone.setBackgroundResource(
+            if (selectedTab == "Selesai") R.drawable.bg_tab_selected
+            else R.drawable.bg_tab_unselected
+        )
+
+        tabAll.setTextColor(
+            getColor(if (selectedTab == "All") R.color.white else R.color.text_secondary)
+        )
+
+        tabActive.setTextColor(
+            getColor(if (selectedTab == "Aktif") R.color.white else R.color.text_secondary)
+        )
+
+        tabDone.setTextColor(
+            getColor(if (selectedTab == "Selesai") R.color.white else R.color.text_secondary)
+        )
     }
 
     private fun showOrders() {
         val filteredOrders = when (selectedTab) {
-            "Aktif" -> allOrders.filter { it.status.equals("Aktif", ignoreCase = true) }
-            "Selesai" -> allOrders.filter { it.status.equals("Selesai", ignoreCase = true) }
+            "Aktif" -> allOrders.filter {
+                it.status.equals("Aktif", ignoreCase = true)
+            }
+
+            "Selesai" -> allOrders.filter {
+                it.status.equals("Selesai", ignoreCase = true)
+            }
+
             else -> allOrders
         }
 
@@ -132,16 +153,23 @@ class MyOrdersActivity : AppCompatActivity() {
         adapter = OrderAdapter(filteredOrders) { order ->
             showOrderDetail(order)
         }
+
         rvOrders.adapter = adapter
     }
 
     private fun showOrderDetail(order: Order) {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_order_detail, null)
+        val dialogView = layoutInflater.inflate(
+            R.layout.dialog_order_detail,
+            null
+        )
+
         val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
             .create()
 
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.setBackgroundDrawableResource(
+            android.R.color.transparent
+        )
 
         val tvStatus = dialogView.findViewById<TextView>(R.id.tvDialogStatus)
         val tvNamaWisata = dialogView.findViewById<TextView>(R.id.tvDialogNamaWisata)
@@ -153,15 +181,33 @@ class MyOrdersActivity : AppCompatActivity() {
         val tvMetode = dialogView.findViewById<TextView>(R.id.tvDialogMetode)
         val tvTotal = dialogView.findViewById<TextView>(R.id.tvDialogTotal)
 
-        val layoutRating = dialogView.findViewById<LinearLayout>(R.id.layoutDialogRating)
-        val tvRatingNilai = dialogView.findViewById<TextView>(R.id.tvDialogRatingNilai)
-        val tvUlasan = dialogView.findViewById<TextView>(R.id.tvDialogUlasan)
+        val layoutRating = dialogView.findViewById<LinearLayout>(
+            R.id.layoutDialogRating
+        )
 
-        val btnLihatTiket = dialogView.findViewById<Button>(R.id.btnDialogLihatTiket)
-        val btnTutup = dialogView.findViewById<Button>(R.id.btnDialogTutup)
-        val btnBeriRating = dialogView.findViewById<Button>(R.id.btnDialogBeriRating)
+        val tvRatingNilai = dialogView.findViewById<TextView>(
+            R.id.tvDialogRatingNilai
+        )
 
-        val formatRupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"))
+        val tvUlasan = dialogView.findViewById<TextView>(
+            R.id.tvDialogUlasan
+        )
+
+        val btnLihatTiket = dialogView.findViewById<Button>(
+            R.id.btnDialogLihatTiket
+        )
+
+        val btnTutup = dialogView.findViewById<Button>(
+            R.id.btnDialogTutup
+        )
+
+        val btnBeriRating = dialogView.findViewById<Button>(
+            R.id.btnDialogBeriRating
+        )
+
+        val formatRupiah = NumberFormat.getCurrencyInstance(
+            Locale.forLanguageTag("id-ID")
+        )
 
         tvNamaWisata.text = order.wisataNama
         tvLokasi.text = order.wisataLokasi
@@ -173,7 +219,12 @@ class MyOrdersActivity : AppCompatActivity() {
         tvTotal.text = formatRupiah.format(order.totalBayar)
 
         if (order.status.equals("Selesai", ignoreCase = true)) {
-            tvStatus.text = if (order.rating > 0f) "Selesai ★ ${order.rating}" else "Selesai"
+            tvStatus.text = if (order.rating > 0f) {
+                "Selesai ★ ${order.rating}"
+            } else {
+                "Selesai"
+            }
+
             tvStatus.setBackgroundResource(R.drawable.bg_status_done)
         } else {
             tvStatus.text = order.status
@@ -182,8 +233,10 @@ class MyOrdersActivity : AppCompatActivity() {
 
         if (order.rating > 0f) {
             layoutRating.visibility = View.VISIBLE
+
             tvRatingNilai.text = "Rating Anda: ★ ${order.rating} / 5.0"
             tvUlasan.text = "\"${order.ulasan}\""
+
             btnBeriRating.visibility = View.GONE
         } else {
             layoutRating.visibility = View.GONE
@@ -192,10 +245,15 @@ class MyOrdersActivity : AppCompatActivity() {
 
         btnLihatTiket.setOnClickListener {
             dialog.dismiss()
-            val intent = Intent(this, ETicketActivity::class.java).apply {
+
+            val intent = Intent(
+                this,
+                ETicketActivity::class.java
+            ).apply {
                 putExtra("EXTRA_KODE_BOOKING", order.bookingCode)
                 putExtra("EXTRA_FROM_HISTORY", true)
             }
+
             startActivity(intent)
         }
 
@@ -222,6 +280,7 @@ class MyOrdersActivity : AppCompatActivity() {
             numStars = 5
             stepSize = 1.0f
             rating = 5.0f
+
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -231,6 +290,7 @@ class MyOrdersActivity : AppCompatActivity() {
         val etUlasan = EditText(this).apply {
             hint = "Tulis pengalaman wisatamu (opsional)..."
             minLines = 2
+
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -246,11 +306,36 @@ class MyOrdersActivity : AppCompatActivity() {
             .setTitle("Beri Rating - ${order.wisataNama}")
             .setView(container)
             .setPositiveButton("Kirim Rating") { _, _ ->
+
                 val nilaiRating = ratingBar.rating
-                val teksUlasan = etUlasan.text.toString().trim().ifEmpty { "Pengalaman wisata menyenangkan!" }
-                orderDao.submitRating(order.bookingCode, nilaiRating, teksUlasan)
-                Toast.makeText(this, "Terima kasih atas rating ★ $nilaiRating!", Toast.LENGTH_SHORT).show()
-                loadOrders()
+
+                val teksUlasan = etUlasan.text.toString()
+                    .trim()
+                    .ifEmpty {
+                        "Pengalaman wisata menyenangkan!"
+                    }
+
+                val hasil = orderDao.submitRating(
+                    order.bookingCode,
+                    nilaiRating,
+                    teksUlasan
+                )
+
+                if (hasil > 0) {
+                    Toast.makeText(
+                        this,
+                        "Terima kasih atas rating ★ $nilaiRating!",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    loadOrders()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Rating gagal disimpan. Silakan coba lagi.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
             .setNegativeButton("Batal", null)
             .show()

@@ -7,20 +7,21 @@ import com.example.wisataapp.R
 object DataDummy {
 
     fun getListWisata(): ArrayList<Wisata> {
+
         return arrayListOf(
 
             // 1. Tegalalang Rice Terrace
             Wisata(
                 id = 1,
                 nama = "Tegalalang Rice Terrace",
-                lokasi = "Ubud, Gianyar, Bali",
+                lokasi = "Gianyar, Bali",
                 kategori = "Nature",
-                hargaTiket = "Rp 50.000",
-                jamBuka = "07:00 - 18:00",
+                hargaTiket = "Rp25.000",
+                jamBuka = "08.00 - 18.00",
                 rating = "4.8",
-                jumlahUlasan = "2.4k",
-                deskripsi = "Tegalalang Rice Terrace merupakan salah satu destinasi wisata alam yang terkenal di kawasan Ubud, Bali. Tempat ini menawarkan pemandangan hamparan sawah hijau yang tersusun bertingkat mengikuti kontur perbukitan. Keindahan teraseringnya menjadi daya tarik bagi wisatawan yang ingin menikmati suasana pedesaan Bali yang asri dan menenangkan.\n\nSelain menikmati panorama persawahan, pengunjung dapat berjalan menyusuri area persawahan, mengabadikan foto, dan melihat sistem irigasi tradisional Subak yang menjadi bagian dari budaya pertanian masyarakat Bali. Udara yang relatif sejuk dan pemandangan alam yang terbuka menjadikan tempat ini cocok untuk bersantai sekaligus menikmati keindahan alam.",
-                koordinatMaps = "geo:-8.4312,115.2793?q=Tegalalang+Rice+Terrace",
+                jumlahUlasan = "1250",
+                deskripsi = "Tegalalang Rice Terrace merupakan destinasi wisata alam di Bali yang terkenal dengan pemandangan sawah berundak. Hamparan persawahan hijau dan suasana pedesaan menjadikan tempat ini cocok untuk menikmati keindahan alam dan berfoto.",
+                koordinatMaps = "geo:-8.4312,115.2793",
                 gambarResId = R.drawable.tegallalang,
                 gambarResIds = arrayListOf(
                     R.drawable.tegallalang,
@@ -35,12 +36,12 @@ object DataDummy {
                 nama = "Candi Prambanan",
                 lokasi = "Sleman, Yogyakarta",
                 kategori = "Culture",
-                hargaTiket = "Rp 75.000",
-                jamBuka = "06:30 - 17:00",
+                hargaTiket = "Rp50.000",
+                jamBuka = "06.30 - 17.00",
                 rating = "4.9",
-                jumlahUlasan = "5.1k",
-                deskripsi = "Candi Prambanan merupakan kompleks candi Hindu yang menjadi salah satu peninggalan sejarah dan budaya terkenal di Indonesia. Kompleks ini memiliki bangunan candi yang menjulang tinggi dengan arsitektur khas dan detail relief yang menggambarkan kisah-kisah dari cerita Ramayana. Keindahan bangunannya menjadikan Prambanan sebagai salah satu tujuan wisata sejarah dan budaya yang menarik untuk dikunjungi.\n\nSaat berkunjung, wisatawan dapat melihat lebih dekat bangunan candi, mempelajari sejarah peninggalan masa lampau, serta menikmati suasana kawasan kompleks candi yang luas. Pengunjung juga dapat mengabadikan keindahan arsitektur candi dari berbagai sudut. Tempat ini cocok bagi wisatawan yang ingin mengenal sejarah, seni bangunan, dan kebudayaan Indonesia.",
-                koordinatMaps = "geo:-7.7520,110.4915?q=Candi+Prambanan",
+                jumlahUlasan = "2100",
+                deskripsi = "Candi Prambanan merupakan kompleks candi Hindu terbesar di Indonesia yang dikenal dengan bangunan candi menjulang tinggi dan relief yang memiliki nilai sejarah serta budaya.",
+                koordinatMaps = "geo:-7.7520,110.4915",
                 gambarResId = R.drawable.prambanan,
                 gambarResIds = arrayListOf(
                     R.drawable.prambanan,
@@ -55,12 +56,12 @@ object DataDummy {
                 nama = "Gunung Bromo",
                 lokasi = "Probolinggo, Jawa Timur",
                 kategori = "Adventure",
-                hargaTiket = "Rp 75.000",
-                jamBuka = "03:00 - 17:00",
+                hargaTiket = "Rp54.000",
+                jamBuka = "00.00 - 23.59",
                 rating = "4.9",
-                jumlahUlasan = "6.5k",
-                deskripsi = "Gunung Bromo merupakan destinasi wisata petualangan yang terkenal dengan panorama pegunungan dan pemandangan matahari terbitnya. Kawasan ini memiliki daya tarik berupa lautan pasir yang luas, kawah gunung berapi, serta pemandangan perbukitan yang mengelilinginya. Suasana alam yang khas menjadikan Bromo sebagai salah satu destinasi favorit bagi wisatawan yang ingin menikmati pengalaman wisata alam pegunungan.\n\nPengunjung dapat menikmati pemandangan dari area penanjakan, menjelajahi lautan pasir, dan mengunjungi kawasan kawah sesuai aturan serta kondisi operasional yang berlaku. Perjalanan menuju beberapa titik wisata juga dapat menjadi pengalaman petualangan tersendiri. Wisatawan disarankan mempersiapkan pakaian hangat, menjaga kondisi fisik, dan mengikuti petunjuk keselamatan selama berada di kawasan gunung.",
-                koordinatMaps = "geo:-7.9425,112.9530?q=Gunung+Bromo",
+                jumlahUlasan = "1800",
+                deskripsi = "Gunung Bromo merupakan salah satu destinasi wisata alam terkenal di Jawa Timur. Kawasan ini memiliki pemandangan lautan pasir, kawah gunung, serta panorama matahari terbit yang menjadi daya tarik wisatawan.",
+                koordinatMaps = "geo:-7.9425,112.9530",
                 gambarResId = R.drawable.gunung_bromo,
                 gambarResIds = arrayListOf(
                     R.drawable.gunung_bromo,
@@ -73,14 +74,14 @@ object DataDummy {
             Wisata(
                 id = 4,
                 nama = "Pura Ulun Danu Beratan",
-                lokasi = "Bedugul, Tabanan, Bali",
+                lokasi = "Tabanan, Bali",
                 kategori = "Culture",
-                hargaTiket = "Rp 50.000",
-                jamBuka = "07:00 - 19:00",
+                hargaTiket = "Rp40.000",
+                jamBuka = "07.00 - 19.00",
                 rating = "4.8",
-                jumlahUlasan = "4.2k",
-                deskripsi = "Pura Ulun Danu Beratan merupakan salah satu ikon wisata budaya Bali yang terletak di tepi Danau Beratan, kawasan Bedugul. Pura ini dikenal dengan bangunan meru bertingkat yang terlihat seolah-olah berada di atas permukaan danau. Pemandangan danau yang dikelilingi perbukitan serta udara sejuk khas dataran tinggi membuat kawasan ini memiliki suasana yang indah dan menenangkan.\n\nSelain menikmati pemandangan pura, wisatawan dapat berjalan di sekitar kawasan danau, mengamati arsitektur bangunan pura, dan mengabadikan panorama alam dari berbagai sudut. Tempat ini juga memberikan kesempatan bagi pengunjung untuk mengenal salah satu bagian dari tradisi dan kehidupan budaya masyarakat Bali. Pengunjung diharapkan menjaga kebersihan serta menghormati area yang digunakan untuk kegiatan keagamaan.",
-                koordinatMaps = "geo:-8.2750,115.1660?q=Pura+Ulun+Danu+Beratan",
+                jumlahUlasan = "1500",
+                deskripsi = "Pura Ulun Danu Beratan merupakan pura yang berada di tepi Danau Beratan, Bali. Pemandangan pura yang seolah mengapung di atas danau dengan latar pegunungan menjadikannya salah satu ikon wisata Bali.",
+                koordinatMaps = "geo:-8.2750,115.1660",
                 gambarResId = R.drawable.pura_ulun_danu,
                 gambarResIds = arrayListOf(
                     R.drawable.pura_ulun_danu,
@@ -95,12 +96,12 @@ object DataDummy {
                 nama = "Pantai Kelingking",
                 lokasi = "Nusa Penida, Bali",
                 kategori = "Nature",
-                hargaTiket = "Rp 25.000",
-                jamBuka = "07:00 - 18:00",
+                hargaTiket = "Rp10.000",
+                jamBuka = "07.00 - 18.00",
                 rating = "4.9",
-                jumlahUlasan = "6.2k",
-                deskripsi = "Pantai Kelingking merupakan salah satu destinasi alam terkenal di Nusa Penida, Bali. Tempat ini memiliki tebing tinggi dengan bentuk unik yang menyerupai kepala dinosaurus jika dilihat dari sudut pandang tertentu. Perpaduan tebing hijau, pasir pantai, dan laut berwarna biru menciptakan panorama alam yang menjadi daya tarik utama bagi wisatawan.\n\nPengunjung dapat menikmati pemandangan dari area atas tebing dan mengabadikan keindahan pantai dari beberapa titik pengamatan. Terdapat jalur menurun menuju area pantai, tetapi jalurnya cukup curam dan membutuhkan kondisi fisik yang baik. Wisatawan sebaiknya memperhatikan kondisi cuaca, menggunakan alas kaki yang sesuai, serta mengikuti petunjuk keselamatan selama berkunjung.",
-                koordinatMaps = "geo:-8.7500,115.4720?q=Kelingking+Beach",
+                jumlahUlasan = "2300",
+                deskripsi = "Pantai Kelingking terkenal dengan tebingnya yang memiliki bentuk menyerupai kepala dinosaurus. Dari atas tebing, pengunjung dapat menikmati pemandangan laut biru dan pasir putih yang indah.",
+                koordinatMaps = "geo:-8.7500,115.4720",
                 gambarResId = R.drawable.pantai_kelingking,
                 gambarResIds = arrayListOf(
                     R.drawable.pantai_kelingking,
@@ -115,17 +116,177 @@ object DataDummy {
                 nama = "Kawah Ijen",
                 lokasi = "Banyuwangi, Jawa Timur",
                 kategori = "Adventure",
-                hargaTiket = "Rp 100.000",
-                jamBuka = "02:00 - 12:00",
+                hargaTiket = "Rp20.000",
+                jamBuka = "00.00 - 12.00",
                 rating = "4.8",
-                jumlahUlasan = "3.9k",
-                deskripsi = "Kawah Ijen merupakan destinasi wisata alam dan petualangan yang terkenal dengan danau kawah berwarna toska di kawasan pegunungan. Kawasan ini juga dikenal karena fenomena api biru yang dapat terlihat pada kondisi tertentu di sekitar area kawah. Pemandangan alam pegunungan, jalur pendakian, dan panorama kawah menjadikan Ijen sebagai tujuan menarik bagi wisatawan yang menyukai kegiatan luar ruangan.\n\nUntuk mencapai area kawah, pengunjung perlu melakukan pendakian melalui jalur yang telah ditentukan. Perjalanan ini membutuhkan persiapan fisik, perlengkapan yang sesuai, dan kepatuhan terhadap arahan petugas. Kondisi kawah dapat berubah, sehingga pengunjung harus memperhatikan informasi keselamatan dan aturan kunjungan yang berlaku sebelum melakukan pendakian.",
-                koordinatMaps = "geo:-8.0580,114.2420?q=Kawah+Ijen",
+                jumlahUlasan = "1350",
+                deskripsi = "Kawah Ijen merupakan destinasi wisata alam yang terkenal dengan danau kawah berwarna hijau kebiruan dan fenomena api biru. Pengunjung dapat menikmati pemandangan kawah dari area puncak setelah melakukan pendakian.",
+                koordinatMaps = "geo:-8.0580,114.2420",
                 gambarResId = R.drawable.kawah_ijen,
                 gambarResIds = arrayListOf(
                     R.drawable.kawah_ijen,
                     R.drawable.kawah_ijen_2,
                     R.drawable.kawah_ijen_3
+                )
+            ),
+
+            // 7. Danau Toba
+            Wisata(
+                id = 7,
+                nama = "Danau Toba",
+                lokasi = "Sumatera Utara",
+                kategori = "Nature",
+                hargaTiket = "Rp20.000",
+                jamBuka = "08.00 - 17.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Danau Toba merupakan danau vulkanik terbesar di Indonesia yang berada di Sumatera Utara. Di tengah danau terdapat Pulau Samosir yang memiliki pemandangan alam serta budaya Batak yang menarik untuk dijelajahi.",
+                koordinatMaps = "geo:2.6845,98.8756",
+                gambarResId = R.drawable.danau_toba,
+                gambarResIds = arrayListOf(
+                    R.drawable.danau_toba,
+                    R.drawable.danau_toba_2,
+                    R.drawable.danau_toba_3
+                )
+            ),
+
+            // 8. Pantai Lampuuk
+            Wisata(
+                id = 8,
+                nama = "Pantai Lampuuk",
+                lokasi = "Aceh Besar, Aceh",
+                kategori = "Nature",
+                hargaTiket = "Rp5.000",
+                jamBuka = "08.00 - 18.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Pantai Lampuuk merupakan pantai yang terkenal dengan pasir putih, air laut berwarna biru, dan garis pantai yang indah. Suasananya cocok untuk menikmati pemandangan laut dan bersantai.",
+                koordinatMaps = "geo:5.4980,95.2340",
+                gambarResId = R.drawable.pantai_lampuuk,
+                gambarResIds = arrayListOf(
+                    R.drawable.pantai_lampuuk,
+                    R.drawable.pantai_lampuuk_2,
+                    R.drawable.pantai_lampuuk_3
+                )
+            ),
+
+            // 9. Candi Borobudur
+            Wisata(
+                id = 9,
+                nama = "Candi Borobudur",
+                lokasi = "Magelang, Jawa Tengah",
+                kategori = "Culture",
+                hargaTiket = "Rp50.000",
+                jamBuka = "07.00 - 17.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Candi Borobudur merupakan candi Buddha terbesar di dunia yang memiliki banyak relief dan stupa. Bangunan bersejarah ini menjadi warisan budaya Indonesia yang memiliki nilai sejarah, seni, dan keagamaan.",
+                koordinatMaps = "geo:-7.6079,110.2038",
+                gambarResId = R.drawable.borobudur,
+                gambarResIds = arrayListOf(
+                    R.drawable.borobudur,
+                    R.drawable.borobudur_2,
+                    R.drawable.borobudur_3
+                )
+            ),
+
+            // 10. Taman Nasional Ujung Kulon
+            Wisata(
+                id = 10,
+                nama = "Taman Nasional Ujung Kulon",
+                lokasi = "Pandeglang, Banten",
+                kategori = "Nature",
+                hargaTiket = "Rp5.000",
+                jamBuka = "08.00 - 17.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Taman Nasional Ujung Kulon merupakan kawasan konservasi alam yang terkenal sebagai habitat badak Jawa. Kawasan ini memiliki hutan tropis, pantai, dan keanekaragaman flora serta fauna.",
+                koordinatMaps = "geo:-6.7500,105.3500",
+                gambarResId = R.drawable.ujung_kulon,
+                gambarResIds = arrayListOf(
+                    R.drawable.ujung_kulon,
+                    R.drawable.ujung_kulon_2,
+                    R.drawable.ujung_kulon_3
+                )
+            ),
+
+            // 11. Gunung Rinjani
+            Wisata(
+                id = 11,
+                nama = "Gunung Rinjani",
+                lokasi = "Lombok, Nusa Tenggara Barat",
+                kategori = "Adventure",
+                hargaTiket = "Rp50.000",
+                jamBuka = "Sesuai jadwal pendakian",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Gunung Rinjani merupakan gunung berapi yang berada di Pulau Lombok. Destinasi ini terkenal dengan pemandangan alam pegunungan, Danau Segara Anak, serta jalur pendakian yang menantang.",
+                koordinatMaps = "geo:-8.4113,116.4573",
+                gambarResId = R.drawable.gunung_rinjani,
+                gambarResIds = arrayListOf(
+                    R.drawable.gunung_rinjani,
+                    R.drawable.gunung_rinjani_2,
+                    R.drawable.gunung_rinjani_3
+                )
+            ),
+
+            // 12. Kepulauan Derawan
+            Wisata(
+                id = 12,
+                nama = "Kepulauan Derawan",
+                lokasi = "Berau, Kalimantan Timur",
+                kategori = "Nature",
+                hargaTiket = "Rp10.000",
+                jamBuka = "08.00 - 17.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Kepulauan Derawan merupakan kawasan wisata bahari yang memiliki pantai berpasir putih, air laut jernih, dan kehidupan bawah laut yang beragam. Pengunjung dapat menikmati aktivitas snorkeling dan menyelam.",
+                koordinatMaps = "geo:2.2830,118.2420",
+                gambarResId = R.drawable.kepulauan_derawan,
+                gambarResIds = arrayListOf(
+                    R.drawable.kepulauan_derawan,
+                    R.drawable.kepulauan_derawan_2,
+                    R.drawable.kepulauan_derawan_3
+                )
+            ),
+
+            // 13. Pantai Parangtritis
+            Wisata(
+                id = 13,
+                nama = "Pantai Parangtritis",
+                lokasi = "Bantul, Yogyakarta",
+                kategori = "Nature",
+                hargaTiket = "Rp15.000",
+                jamBuka = "06.00 - 18.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Pantai Parangtritis merupakan pantai terkenal di Yogyakarta yang memiliki hamparan pasir luas dan pemandangan laut selatan. Pantai ini juga dikenal dengan panorama matahari terbenam dan gumuk pasir di sekitarnya.",
+                koordinatMaps = "geo:-8.0256,110.3290",
+                gambarResId = R.drawable.parangtritis,
+                gambarResIds = arrayListOf(
+                    R.drawable.parangtritis,
+                    R.drawable.parangtritis_2,
+                    R.drawable.parangtritis_3
+                )
+            ),
+
+            // 14. Air Terjun Tumpak Sewu
+            Wisata(
+                id = 14,
+                nama = "Air Terjun Tumpak Sewu",
+                lokasi = "Lumajang, Jawa Timur",
+                kategori = "Adventure",
+                hargaTiket = "Rp20.000",
+                jamBuka = "07.00 - 17.00",
+                rating = "0.0",
+                jumlahUlasan = "0",
+                deskripsi = "Air Terjun Tumpak Sewu merupakan air terjun yang memiliki aliran air melebar menyerupai tirai. Dikelilingi tebing dan pepohonan hijau, tempat ini menawarkan pemandangan alam yang indah dan pengalaman petualangan.",
+                koordinatMaps = "geo:-8.2300,112.9220",
+                gambarResId = R.drawable.tumpak_sewu,
+                gambarResIds = arrayListOf(
+                    R.drawable.tumpak_sewu,
+                    R.drawable.tumpak_sewu_2,
+                    R.drawable.tumpak_sewu_3
                 )
             )
         )

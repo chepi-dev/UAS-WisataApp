@@ -1,9 +1,11 @@
+
 package com.example.wisataapp.Data.local
 
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import com.example.wisataapp.Model.Order
+import java.util.Locale
 
 class OrderDao(context: Context) {
 
@@ -73,6 +75,7 @@ class OrderDao(context: Context) {
 
     fun getOrderByBookingCode(bookingCode: String): Order? {
         val db = dbHelper.readableDatabase
+
         val cursor = db.rawQuery(
             "SELECT * FROM ${AppDatabase.TABLE_ORDERS} WHERE bookingCode = ?",
             arrayOf(bookingCode)
@@ -87,7 +90,9 @@ class OrderDao(context: Context) {
         cursor.close()
         return order
     }
+
     private fun cursorToOrder(cursor: Cursor): Order {
+
         val namaIndex = cursor.getColumnIndex("namaPemesan")
         val namaPemesan = if (namaIndex != -1) {
             cursor.getString(namaIndex) ?: ""
@@ -147,7 +152,10 @@ class OrderDao(context: Context) {
         )
     }
 
-    fun updateOrderStatus(bookingCode: String, newStatus: String): Int {
+    fun updateOrderStatus(
+        bookingCode: String,
+        newStatus: String
+    ): Int {
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {
@@ -162,24 +170,110 @@ class OrderDao(context: Context) {
         )
     }
 
+    // Menyimpan rating dan memperbarui rating destinasi
     fun submitRating(
         bookingCode: String,
         rating: Float,
         ulasan: String
     ): Int {
+
         val db = dbHelper.writableDatabase
 
-        val values = ContentValues().apply {
-            put("rating", rating)
-            put("ulasan", ulasan)
-            put("status", "Selesai")
+        // Memastikan rating berada pada rentang 1 sampai 5
+        if (rating < 1f || rating > 5f) {
+            return 0
         }
 
-        return db.update(
-            AppDatabase.TABLE_ORDERS,
-            values,
-            "bookingCode = ?",
-            arrayOf(bookingCode)
-        )
+        db.beginTransaction()
+
+        try {
+
+            // Ambil ID wisata berdasarkan kode pesanan
+            val cursor = db.rawQuery(
+                """
+                SELECT wisataId
+                FROM ${AppDatabase.TABLE_ORDERS}
+                WHERE bookingCode = ?
+                """.trimIndent(),
+                arrayOf(bookingCode)
+            )
+
+            if (!cursor.moveToFirst()) {
+                cursor.close()
+                return 0
+            }
+
+            val wisataId = cursor.getInt(0)
+            cursor.close()
+
+            // Simpan rating dan ulasan ke pesanan
+            val orderValues = ContentValues().apply {
+                put("rating", rating)
+                put("ulasan", ulasan)
+                put("status", "Selesai")
+            }
+
+            val hasilUpdate = db.update(
+                AppDatabase.TABLE_ORDERS,
+                orderValues,
+                "bookingCode = ?",
+                arrayOf(bookingCode)
+            )
+
+            if (hasilUpdate <= 0) {
+                return 0
+            }
+
+            // Hitung rata-rata rating seluruh pesanan
+            // untuk destinasi yang sama
+            val ratingCursor = db.rawQuery(
+                """
+                SELECT AVG(rating), COUNT(*)
+                FROM ${AppDatabase.TABLE_ORDERS}
+                WHERE wisataId = ?
+                AND rating > 0
+                """.trimIndent(),
+                arrayOf(wisataId.toString())
+            )
+
+            var rataRata = 0.0
+            var jumlahUlasan = 0
+
+            if (ratingCursor.moveToFirst()) {
+                rataRata = ratingCursor.getDouble(0)
+                jumlahUlasan = ratingCursor.getInt(1)
+            }
+
+            ratingCursor.close()
+
+            // Perbarui rating dan jumlah ulasan destinasi
+            val wisataValues = ContentValues().apply {
+                put(
+                    "rating",
+                    String.format(Locale.US, "%.1f", rataRata)
+                )
+                put("jumlahUlasan", jumlahUlasan.toString())
+            }
+
+            val hasilUpdateWisata = db.update(
+                AppDatabase.TABLE_WISATA,
+                wisataValues,
+                "id = ?",
+                arrayOf(wisataId.toString())
+            )
+
+            // Jika destinasi tidak ditemukan,
+            // batalkan seluruh perubahan
+            if (hasilUpdateWisata <= 0) {
+                return 0
+            }
+
+            db.setTransactionSuccessful()
+
+            return hasilUpdate
+
+        } finally {
+            db.endTransaction()
+        }
     }
 }

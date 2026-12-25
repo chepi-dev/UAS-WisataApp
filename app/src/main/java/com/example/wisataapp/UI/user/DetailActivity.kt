@@ -1,3 +1,4 @@
+
 package com.example.wisataapp.UI.user
 
 import android.content.ActivityNotFoundException
@@ -60,8 +61,8 @@ class DetailActivity : AppCompatActivity() {
     private fun tampilkanInformasi() {
         binding.tvDetailNama.text = wisata.nama
 
-        // Menampilkan kategori dalam bahasa Indonesia
-        binding.tvDetailKategori.text = kategoriIndonesia(wisata.kategori)
+        binding.tvDetailKategori.text =
+            kategoriIndonesia(wisata.kategori)
 
         binding.tvDetailLokasi.text = wisata.lokasi
         binding.tvDetailLokasiMaps.text = wisata.lokasi
@@ -74,16 +75,19 @@ class DetailActivity : AppCompatActivity() {
         binding.tvDetailHargaBottom.text = wisata.hargaTiket
         binding.tvDetailDeskripsi.text = wisata.deskripsi
 
-        // Konversi aman agar tidak force close baik tipe String, Float, maupun Double
         val ratingAngka = wisata.rating
             .toString()
             .replace(",", ".")
             .trim()
             .toFloatOrNull() ?: 0f
 
-        binding.tvDetailRatingBig.text = String.format(Locale.US, "%.1f", ratingAngka)
+        binding.tvDetailRatingBig.text =
+            String.format(Locale.US, "%.1f", ratingAngka)
+
         binding.rbDetailRating.rating = ratingAngka
-        binding.tvDetailUlasanCount.text = "Berdasarkan ${wisata.jumlahUlasan} ulasan pengunjung"
+
+        binding.tvDetailUlasanCount.text =
+            "Berdasarkan ${wisata.jumlahUlasan} ulasan pengunjung"
     }
 
     // Mengubah kategori database menjadi bahasa Indonesia
@@ -103,6 +107,7 @@ class DetailActivity : AppCompatActivity() {
             wisata.gambarPaths
         } else {
             val fotoPertama = wisata.gambarPath
+
             if (!fotoPertama.isNullOrEmpty()) {
                 arrayListOf(fotoPertama)
             } else {
@@ -124,14 +129,12 @@ class DetailActivity : AppCompatActivity() {
 
         binding.rvDetailImages.adapter = adapterGambar
 
-        // Membuat gambar bisa digeser satu per satu
         val snapHelper = PagerSnapHelper()
         snapHelper.attachToRecyclerView(binding.rvDetailImages)
 
         binding.tvImageCounter.text =
             "1 / ${adapterGambar.jumlahGambar}"
 
-        // Memperbarui nomor gambar saat digeser
         binding.rvDetailImages.addOnScrollListener(
             object : RecyclerView.OnScrollListener() {
                 override fun onScrolled(
@@ -178,10 +181,18 @@ class DetailActivity : AppCompatActivity() {
 
             if (favoriteIds.contains(id)) {
                 favoriteIds.remove(id)
-                Toast.makeText(this, "Dihapus dari favorit", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Dihapus dari favorit",
+                    Toast.LENGTH_SHORT
+                ).show()
             } else {
                 favoriteIds.add(id)
-                Toast.makeText(this, "Ditambahkan ke favorit", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Ditambahkan ke favorit",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
 
             preferences.edit()
@@ -195,14 +206,19 @@ class DetailActivity : AppCompatActivity() {
     // Memperbarui ikon favorit
     private fun perbaruiIkonFavorit(favoriteIds: Set<String>) {
         if (favoriteIds.contains(wisata.id.toString())) {
-            binding.btnToggleFavorite.setImageResource(android.R.drawable.btn_star_big_on)
+            binding.btnToggleFavorite.setImageResource(
+                android.R.drawable.btn_star_big_on
+            )
         } else {
-            binding.btnToggleFavorite.setImageResource(android.R.drawable.btn_star_big_off)
+            binding.btnToggleFavorite.setImageResource(
+                android.R.drawable.btn_star_big_off
+            )
         }
     }
 
     // Mengatur seluruh tombol
     private fun aturTombol() {
+
         // Tombol kembali
         binding.btnBack.setOnClickListener {
             finish()
@@ -210,21 +226,7 @@ class DetailActivity : AppCompatActivity() {
 
         // Membuka lokasi wisata di Google Maps
         binding.btnOpenMaps.setOnClickListener {
-            try {
-                val lokasiTujuan = if (wisata.koordinatMaps.isNotBlank()) {
-                    wisata.koordinatMaps
-                } else {
-                    wisata.lokasi
-                }
-
-                val urlMaps =
-                    "https://www.google.com/maps/search/?api=1&query=${Uri.encode(lokasiTujuan)}"
-
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(urlMaps))
-                startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(this, "Tidak dapat membuka lokasi", Toast.LENGTH_SHORT).show()
-            }
+            bukaLokasiMaps()
         }
 
         // Membagikan informasi lokasi wisata
@@ -232,14 +234,19 @@ class DetailActivity : AppCompatActivity() {
             val teks = """
                 Yuk kunjungi ${wisata.nama}!
                 Lokasi: ${wisata.lokasi}
-                ${wisata.koordinatMaps}
+                geo:${wisata.koordinatMaps}
             """.trimIndent()
 
             val intent = Intent(Intent.ACTION_SEND)
             intent.type = "text/plain"
             intent.putExtra(Intent.EXTRA_TEXT, teks)
 
-            startActivity(Intent.createChooser(intent, "Bagikan wisata melalui"))
+            startActivity(
+                Intent.createChooser(
+                    intent,
+                    "Bagikan wisata melalui"
+                )
+            )
         }
 
         // Melakukan pemesanan tiket
@@ -255,7 +262,9 @@ class DetailActivity : AppCompatActivity() {
                                 "pada akun Anda."
                     )
                     .setPositiveButton("Login Sekarang") { _, _ ->
-                        startActivity(Intent(this, LoginActivity::class.java))
+                        startActivity(
+                            Intent(this, LoginActivity::class.java)
+                        )
                     }
                     .setNegativeButton("Batal", null)
                     .show()
@@ -266,6 +275,80 @@ class DetailActivity : AppCompatActivity() {
             val intent = Intent(this, BookingActivity::class.java)
             intent.putExtra("EXTRA_WISATA", wisata)
             startActivity(intent)
+        }
+    }
+
+    // Membuka lokasi berdasarkan koordinat wisata
+    private fun bukaLokasiMaps() {
+        try {
+            val koordinat = wisata.koordinatMaps
+                .trim()
+                .removePrefix("geo:")
+                .trim()
+
+            if (koordinat.isNotEmpty() && koordinat.contains(",")) {
+
+                val bagian = koordinat.split(",")
+
+                val latitude = bagian[0].trim().toDoubleOrNull()
+                val longitude = bagian[1].trim().toDoubleOrNull()
+
+                if (
+                    latitude != null &&
+                    longitude != null &&
+                    latitude in -90.0..90.0 &&
+                    longitude in -180.0..180.0
+                ) {
+                    val urlMaps =
+                        "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude"
+
+                    val intent = Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse(urlMaps)
+                    )
+
+                    startActivity(intent)
+
+                } else {
+                    bukaMapsDenganNama()
+                }
+
+            } else {
+                bukaMapsDenganNama()
+            }
+
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(
+                this,
+                "Tidak dapat membuka Google Maps",
+                Toast.LENGTH_SHORT
+            ).show()
+        } catch (e: Exception) {
+            bukaMapsDenganNama()
+        }
+    }
+
+    // Alternatif jika koordinat tidak tersedia
+    private fun bukaMapsDenganNama() {
+        try {
+            val lokasiTujuan = "${wisata.nama}, ${wisata.lokasi}"
+
+            val urlMaps =
+                "https://www.google.com/maps/search/?api=1&query=${Uri.encode(lokasiTujuan)}"
+
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse(urlMaps)
+            )
+
+            startActivity(intent)
+
+        } catch (e: Exception) {
+            Toast.makeText(
+                this,
+                "Tidak dapat membuka lokasi",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 }
